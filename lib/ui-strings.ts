@@ -98,11 +98,27 @@ export type UiStrings = Record<UiStringKey, string>;
  * text, which QA reports on that locale's pages. */
 const translations: Record<string, Partial<UiStrings>> = {};
 
+/** The tool variants a page can ask for. The CV page reuses the converter
+ * with CV wording; every other page gets the primary resume strings. */
+export type UiStringVariant = "resume" | "cv";
+
+const cvOverrides: Partial<UiStrings> = {
+  dropTitle: "Drop your CV here",
+  pasteToggle: "paste your CV text instead",
+  pasteLabel: "Your CV text",
+  pastePlaceholder: "Paste the full text of your CV here…",
+  startNotReady: "Add a PDF or DOCX file, or paste your CV text",
+  startChoose: "Add a CV to convert",
+  workingTitle: "Converting your CV…",
+  emptyHint: "Your converted CV and its DOCX download appear here.",
+  resetAction: "Convert another CV",
+};
+
 /** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
+export function uiStringsFor(language: string, variant: UiStringVariant = "resume"): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  return variant === "cv" ? ({ ...primary, ...own, ...cvOverrides } as UiStrings) : ({ ...primary, ...own } as UiStrings);
 }
 
 /** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */

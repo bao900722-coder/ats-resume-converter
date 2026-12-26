@@ -21,23 +21,25 @@ export type ReflowOptions = { columnsFlattened?: boolean };
 
 // Variant headings a parser meets in the wild, mapped to the one canonical
 // heading the output uses. "" means "this is really contact information".
+// Case-insensitive: extraction gives back whatever case the file set
+// ("Profile", "EDUCATION", "Work Experience" are all the same heading).
 const HEADINGS: Array<[RegExp, string]> = [
-  [/^(?:contact|contact information|contact details|contact info)$/, ""],
-  [/^(?:summary|professional summary|profile|professional profile|career summary|about me|about|overview)$/, "SUMMARY"],
-  [/^(?:objective|career objective|professional objective|objective statement)$/, "SUMMARY"],
-  [/^(?:experience|work experience|professional experience|employment|employment history|work history|career history|relevant experience)$/, "EXPERIENCE"],
-  [/^(?:education|academic background|education (?:&|and) training|academic history)$/, "EDUCATION"],
-  [/^(?:skills|technical skills|key skills|core skills|skills (?:&|and) tools|competencies|core competencies|technical competencies|technologies|tech stack)$/, "SKILLS"],
-  [/^(?:certifications?|certificates?|licen[cs]es?|certifications (?:&|and) licen[cs]es?)$/, "CERTIFICATIONS"],
-  [/^(?:awards?|honou?rs?|achievements?|awards (?:&|and) honou?rs?)$/, "AWARDS"],
-  [/^(?:projects?|selected projects|key projects|notable projects)$/, "PROJECTS"],
-  [/^(?:publications?|papers)$/, "PUBLICATIONS"],
-  [/^(?:languages?|language skills)$/, "LANGUAGES"],
-  [/^(?:volunteer experience|volunteering|volunteer work|volunteer history|community involvement)$/, "VOLUNTEER EXPERIENCE"],
-  [/^(?:interests|hobbies|interests (?:&|and) activities)$/, "INTERESTS"],
-  [/^(?:activities|affiliations|professional affiliations|memberships|professional memberships)$/, "ACTIVITIES"],
-  [/^(?:courses?|coursework|relevant courses|training|professional development)$/, "COURSES"],
-  [/^(?:references?|referees)$/, "REFERENCES"],
+  [/^(?:contact|contact information|contact details|contact info)$/i, ""],
+  [/^(?:summary|professional summary|profile|professional profile|career summary|about me|about|overview)$/i, "SUMMARY"],
+  [/^(?:objective|career objective|professional objective|objective statement)$/i, "SUMMARY"],
+  [/^(?:experience|work experience|professional experience|employment|employment history|work history|career history|relevant experience|teaching experience|research experience|academic experience)$/i, "EXPERIENCE"],
+  [/^(?:education|academic background|education (?:&|and) training|academic history)$/i, "EDUCATION"],
+  [/^(?:skills|technical skills|key skills|core skills|skills (?:&|and) tools|competencies|core competencies|technical competencies|technologies|tech stack)$/i, "SKILLS"],
+  [/^(?:certifications?|certificates?|licen[cs]es?|certifications (?:&|and) licen[cs]es?)$/i, "CERTIFICATIONS"],
+  [/^(?:awards?|honou?rs?|achievements?|awards (?:&|and) honou?rs?)$/i, "AWARDS"],
+  [/^(?:projects?|selected projects|key projects|notable projects)$/i, "PROJECTS"],
+  [/^(?:publications?|papers|selected publications)$/i, "PUBLICATIONS"],
+  [/^(?:languages?|language skills)$/i, "LANGUAGES"],
+  [/^(?:volunteer experience|volunteering|volunteer work|volunteer history|community involvement)$/i, "VOLUNTEER EXPERIENCE"],
+  [/^(?:interests|hobbies|interests (?:&|and) activities)$/i, "INTERESTS"],
+  [/^(?:activities|affiliations|professional affiliations|memberships|professional memberships)$/i, "ACTIVITIES"],
+  [/^(?:courses?|coursework|relevant courses|training|professional development)$/i, "COURSES"],
+  [/^(?:references?|referees)$/i, "REFERENCES"],
 ];
 
 // An unknown ALL-CAPS line only counts as a heading when it names the kind of

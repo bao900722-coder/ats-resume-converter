@@ -12,6 +12,7 @@ import { extractResume, fileKind, ExtractError, MAX_FILE_MB } from "@/lib/ats/ex
 import { reflowResume, type Block } from "@/lib/ats/reflow";
 import { buildDocx, docxFilename } from "@/lib/ats/docx";
 import type { UiStrings } from "@/lib/ui-strings";
+import { SAMPLE_CV_INPUT } from "@/lib/ats/sample-cv";
 
 type ToolState = "idle" | "working" | "success" | "error";
 type ErrorCode = "empty" | "unsupported_type" | "no_text_layer" | "locked" | "too_large" | "empty_text" | "failed";
@@ -49,19 +50,20 @@ function CollapseFigure({ lines }: { lines: string[] }): React.ReactElement {
   );
 }
 
-export function AtsTool({ strings }: { strings: UiStrings }): React.ReactElement {
+export function AtsTool({ strings, preset }: { strings: UiStrings; preset?: "cv" }): React.ReactElement {
   const t = strings;
+  const cvPreset = preset === "cv";
   const [state, setState] = useState<ToolState>("idle");
   const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
   const [stage, setStage] = useState(0); // 0 not started; 1 read; 2 re-set; 3 build
   const [progress, setProgress] = useState(0);
   const [fileName, setFileName] = useState<string | null>(null);
-  const [pasteText, setPasteText] = useState("");
+  const [pasteText, setPasteText] = useState(cvPreset ? SAMPLE_CV_INPUT : "");
   const [previewText, setPreviewText] = useState("");
   const [previewLines, setPreviewLines] = useState<string[]>([]);
   const [columnsFlattened, setColumnsFlattened] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
-  const [downloadName, setDownloadName] = useState("resume-ats.docx");
+  const [downloadName, setDownloadName] = useState(cvPreset ? "cv-ats.docx" : "resume-ats.docx");
   const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const chosen = useRef<File | null>(null);
@@ -142,7 +144,7 @@ export function AtsTool({ strings }: { strings: UiStrings }): React.ReactElement
       setProgress(84);
       await tick();
       const bytes = buildDocx(result.blocks);
-      const name = docxFilename(sourceName);
+      const name = docxFilename(sourceName, cvPreset ? "cv" : "resume");
       setDownloadUrl((current) => {
         if (current) URL.revokeObjectURL(current);
         return URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }));
@@ -157,7 +159,7 @@ export function AtsTool({ strings }: { strings: UiStrings }): React.ReactElement
         fail("failed");
       }
     }
-  }, [pasteText, fail]);
+  }, [pasteText, fail, cvPreset]);
 
   const press = useCallback(() => {
     if (!ready) {
