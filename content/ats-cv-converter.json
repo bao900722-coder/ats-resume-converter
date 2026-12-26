@@ -11,6 +11,29 @@
       "body": "CV is the name used in Britain, Europe and academia for the document Americans call a resume. A CV is sometimes longer — academic ones can run to many pages of publications, teaching and conferences. None of that changes how an applicant tracking system reads it: the software parses a CV and a resume the same way, line by line, top to bottom. So an ATS-compatible CV needs exactly what an ATS-compatible resume needs: one column, standard headings, and no text trapped in graphics or tables."
     },
     {
+      "id": "what-ats-reads",
+      "title": "What an ATS actually reads",
+      "body": "An applicant tracking system is database software: it extracts the text of your CV, splits it into fields such as employer, title and dates, and ranks you against keywords before a recruiter opens anything. The software does not see design — every visual cue you used is invisible to it.",
+      "items": [
+        {
+          "title": "The text layer",
+          "body": "A parser reads the text layer of the file, in order. It cannot see layout, fonts or colours — only the sequence of characters in the file."
+        },
+        {
+          "title": "The headings it expects",
+          "body": "Fields are split under headings such as Experience, Education and Skills. Headings drawn as images, or unrecognised names, leave the parser no anchor to split on."
+        },
+        {
+          "title": "The keywords",
+          "body": "The extracted fields are matched against the job posting's keywords. Text trapped in tables, columns or graphics can be dropped entirely, so those words never match."
+        },
+        {
+          "title": "The parsed view",
+          "body": "What the recruiter sees is the parsed view, not your original document: whatever the parser dropped or scrambled is simply missing from your application."
+        }
+      ]
+    },
+    {
       "id": "drop-your-cv-here",
       "title": "Drop your CV here",
       "body": "The converter below is the [same engine as our resume tool](/), preset for CV files. It reads PDF and DOCX entirely in your browser: nothing is uploaded and no account is needed. If you would rather look before using your own file, a real, editable example CV is already loaded — run it through and see exactly what you would get.",
@@ -69,6 +92,18 @@
         {
           "title": "Image headings become text headings",
           "body": "Headings drawn as graphics are replaced with real text under standard names a system recognizes."
+        },
+        {
+          "title": "Creative fonts become one plain font",
+          "body": "Creative fonts and tight spacing map to wrong or missing glyphs, so the converted file uses one plain, widely supported font."
+        },
+        {
+          "title": "Headers and footers move into the main body",
+          "body": "Repeated header and footer information is read in the wrong place or skipped, so everything is moved into the main body text."
+        },
+        {
+          "title": "Skill charts become a simple list",
+          "body": "Skills laid out in multi-column charts get lost between the columns; they come back as one simple list."
         }
       ]
     },

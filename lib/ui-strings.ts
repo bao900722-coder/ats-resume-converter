@@ -24,7 +24,7 @@ const primary = {
   dropTitle: "Drop your resume here",
   dropHint: "or choose a file",
   chooseFileButton: "Choose file",
-  fileHint: "PDF or DOCX, up to 10 MB — read on your device, nothing is uploaded",
+  fileHint: "PDF or DOCX, up to 10 MB",
   orSeparator: "or",
   pasteToggle: "paste your resume text instead",
   pasteToggleBack: "Use a file instead",
@@ -46,8 +46,8 @@ const primary = {
   resetAction: "Convert another file",
   warnColumns: "Two-column layout flattened into one reading order.",
   fileChosen: "Chosen file",
-  emptyHint: "Your converted resume and its DOCX download appear here.",
-  privacyLine: "Your file never leaves this browser. Free conversion, no sign-up, unlimited times.",
+  emptyHint: "Your converted resume appears here.",
+  privacyLine: "Your file never leaves this browser — free, no sign-up, unlimited.",
   errorTitle: "Couldn't convert this file",
   errUnsupported:
     "That file type can't be read. Choose a PDF or DOCX (an older .doc needs a save-as .docx first), or paste the text.",
@@ -110,7 +110,7 @@ const cvOverrides: Partial<UiStrings> = {
   startNotReady: "Add a PDF or DOCX file, or paste your CV text",
   startChoose: "Add a CV to convert",
   workingTitle: "Converting your CV…",
-  emptyHint: "Your converted CV and its DOCX download appear here.",
+  emptyHint: "Your converted CV appears here.",
   resetAction: "Convert another CV",
 };
 
