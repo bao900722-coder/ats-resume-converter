@@ -11,12 +11,11 @@ import { Header, Footer, Brand } from "@/components/Layout";
 import { SiteEvents } from "@/components/SiteEvents";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-type NavItem = { label: string; href: string };
 type ChromeConfig = {
   brandName?: string;
   brandLogo?: string;
-  nav?: NavItem[];
-  footerGroups?: Array<{ title: string; links: NavItem[] }>;
+  nav?: { label: string; href: string }[];
+  footerGroups?: Array<{ title: string; links: { label: string; href: string }[] }>;
   footerNote?: string;
 };
 
