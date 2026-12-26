@@ -1,11 +1,24 @@
+"use client";
 // The site's shared chrome: header and footer every page renders. Built on
 // the layout kit's Header/Footer (which mount SiteEvents), carrying the
-// contract's pieces: nav links with aria-current, the brand mark, the
-// footer's groups and the smallprint. This site launches free-first: there
-// is deliberately no sign-in control and no checkout control anywhere.
+// chrome contract: config.nav as the visible header strip with aria-current
+// driven by usePathname (or an explicit currentPath), the brand with
+// config.brandLogo painted as <img className="brand-logo"> when it is set,
+// and the footer's groups and smallprint. This site launches free-first:
+// there is deliberately no sign-in control and no checkout control anywhere.
+import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
 import { SiteEvents } from "@/components/SiteEvents";
 import { uiStringsFor } from "@/lib/ui-strings";
+
+type NavItem = { label: string; href: string };
+type ChromeConfig = {
+  brandName?: string;
+  brandLogo?: string;
+  nav?: NavItem[];
+  footerGroups?: Array<{ title: string; links: NavItem[] }>;
+  footerNote?: string;
+};
 
 export function BrandMark(): React.ReactElement {
   // The mark the design drew: reading bars collapsing into one column.
@@ -19,20 +32,38 @@ export function BrandMark(): React.ReactElement {
   );
 }
 
-export function SiteHeader({ route, config }: { route: { path: string }; config: { routes?: Array<{ path: string; navLabel?: string }> } }): React.ReactElement {
+function samePath(a: string, b: string): boolean {
+  const norm = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
+  return norm(a) === norm(b);
+}
+
+export function SiteHeader({
+  config,
+  currentPath,
+  route,
+}: {
+  config: ChromeConfig;
+  currentPath?: string;
+  route?: { path: string };
+}): React.ReactElement {
   const strings = uiStringsFor("en");
-  const links = (config.routes ?? []).filter((item) => item.navLabel).slice(0, 3);
+  const pathname = usePathname();
+  const current = currentPath ?? pathname ?? route?.path ?? "/";
+  const logo = config.brandLogo
+    ? <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} />
+    : <BrandMark />;
+  const links = config.nav ?? [];
   return (
     <>
       <a className="ss-skip" href="#main">{strings.skipToContent}</a>
       <Header
-        brand={<Brand name="ATS Resume Converter" logo={<BrandMark />} href="/" />}
+        brand={<Brand name={config.brandName ?? "Ats Resume Converter"} logo={logo} href="/" />}
         menuLabel={strings.menuLabel}
         links={
           <nav className="ss-nav" aria-label="Main">
             {links.map((item) => (
-              <a key={item.path} href={item.path} aria-current={item.path === route.path ? "page" : undefined}>
-                {item.navLabel}
+              <a key={item.href} href={item.href} aria-current={samePath(item.href, current) ? "page" : undefined}>
+                {item.label}
               </a>
             ))}
           </nav>
@@ -42,7 +73,7 @@ export function SiteHeader({ route, config }: { route: { path: string }; config:
   );
 }
 
-export function SiteFooter({ config }: { config: { footerGroups?: Array<{ title: string; links: Array<{ label: string; href: string }> }>; footerNote?: string } }): React.ReactElement {
+export function SiteFooter({ config }: { config: ChromeConfig }): React.ReactElement {
   const groups = config.footerGroups ?? [];
   return (
     <Footer smallprint={config.footerNote}>

@@ -60,7 +60,10 @@
 .ss-skip:focus-visible { top: 12px; }
 
 /* Header */
-.ss-header-row { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 24px; }
+/* Header row: frame.css places .ss-header-row on the feature grid line
+   (grid-column: feature) so it shares the content edge with sections and
+   footer. max-width or auto margins here shrink it to fit-content and
+   re-centre it — do not re-add them. */
 .brand, .ss-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 16.5px; color: var(--text); text-decoration: none; min-height: 44px; }
 .brand svg, .ss-brand svg { color: var(--text); }
 .ss-nav { margin-left: auto; display: flex; gap: 4px; }
@@ -69,11 +72,14 @@
 .ss-nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent-soft); }
 
 /* Hero */
-.ss-hero { max-width: 1120px; margin: 0 auto; padding: 24px 24px 8px; }
+/* .ss-hero: the kit's HeroTool grid places head, intro and tool bench on the
+   feature line. A max-width here shrinks the hero element to fit-content
+   (measured x=378 at 1440) — do not re-add it. */
 .ss-hero h1 { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; margin: 0 0 16px; }
 .ss-hero-intro { max-width: 76ch; margin: 18px 0 0; }
 .lede { max-width: 76ch; font-size: 17px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+/* .wrap: a bare child of <main> already sits on the feature line — the same
+   content edge as the kit's sections. */
 
 /* Tool panels */
 .ss-tool { gap: 16px; }
@@ -219,9 +225,8 @@ a.ss-primary { display: inline-flex; align-items: center; justify-content: cente
   .fig-grid { grid-template-columns: 1fr; }
   .fig-arrow { transform: rotate(90deg); padding: 2px 0; }
   .fig-text.two-col { column-count: 1; }
-  .ss-hero { padding: 18px 16px 4px; }
-  .wrap { padding: 0 16px; }
-  .ss-header-row { padding: 8px 16px; }
+  /* Edges come from the kit (frame.css grid + .ss-container padding):
+     no extra horizontal padding on .ss-hero/.wrap/.ss-header-row here. */
 }
 
 @media (max-width: 560px) {
