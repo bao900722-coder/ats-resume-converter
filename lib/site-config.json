@@ -1121,6 +1121,7 @@
   ],
   "footerNote": "Free conversion runs in your browser and your file is never uploaded; Pro rewrites are processed in the cloud and deleted within 7 days. Ats Resume Converter is an independent tool, not affiliated with any ATS or job-board vendor.",
   "attribution": false,
+  "contactEmail": "hello@atsresumeconverter.online",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1131,7 +1132,11 @@
     "reviewPricing": true
   },
   "analyticsTags": {
-    "ga4": "G-RXBRBBG0YF"
+    "ga4": "G-RXBRBBG0YF",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "atsresumeconverter.online"
+    }
   },
   "googleSiteVerification": "opx0Gi7--AHtG0tq9H1W-YCDCQg0_V1hgwZ0atXgqaU"
 }
