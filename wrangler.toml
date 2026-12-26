@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9a393852-31b-ats-resume-conv.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9a393852-31b"
 
 [env.preview]
 name = "ats-resume-converter-preview"
@@ -41,6 +42,16 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9a393852-31b-ats-resume-conv.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_9a393852-31b"
+
+# This site's own preview database (D1): contact form messages, the analytics
+# event store, and (when sign-in and selling go live) users, sessions, plans,
+# orders and usage counters — migrations/0001_init.sql.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ats-resume-converter-preview"
+database_id = "ae3f2b64-38fe-441b-8ff4-493db90c8a56"
+migrations_dir = "migrations"
 
 [env.production]
 name = "ats-resume-converter"
@@ -61,3 +72,11 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9a393852-31b-ats-resume-conv.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9a393852-31b"
+
+# This site's own production database (D1), isolated from the preview's.
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ats-resume-converter"
+database_id = "4dd169d2-5fd2-44c2-b140-a9bb718658e5"
+migrations_dir = "migrations"

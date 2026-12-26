@@ -1,0 +1,53 @@
+:root{
+  --background:#f2f4f3;--surface:#ffffff;--text:#1e2830;--accent:#b3261e;--secondary:#14585c;
+  --line:#c9d2cd;--surface-alt:#e7ebe8;--radius:12px;--radius-control:8px;
+  --font-body:'Hanken Grotesk',system-ui,sans-serif;--font-display:'Sora','Hanken Grotesk',sans-serif;
+}
+html{font-family:var(--font-body);color:var(--text);background:var(--background);line-height:1.6}
+::selection{background:#f7c948;color:var(--text)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ 
+ 
+ 
+.ss-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-control);min-height:48px;font:inherit;font-weight:600;cursor:pointer;transition:background .15s}
+.ss-primary:hover{background:#96201a}
+.ss-primary:active{background:#7d1a15}
+.ss-primary[aria-disabled="true"]{opacity:.55;cursor:not-allowed;background:var(--accent)}
+button.ss-secondary,.ss-secondary-btn{background:var(--surface);color:var(--text);border:1px solid #5f6b66;border-radius:var(--radius-control);min-height:44px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+button.ss-secondary:hover,.ss-secondary-btn:hover{border-color:var(--text);color:var(--secondary)}
+button.ss-secondary:active,.ss-secondary-btn:active{background:var(--surface-alt)}
+.quiet-action{background:none;border:none;padding:0;min-height:24px;font:inherit;font-size:14px;color:var(--secondary);text-decoration:underline;cursor:pointer}
+.quiet-action:hover{color:var(--accent)}
+.quiet-action:active{color:#7d1a15}
+ 
+.ss-drop{border:2px solid var(--line);border-radius:var(--radius);background:var(--surface-alt);transition:border-color .15s,background .15s}
+.ss-drop:hover{border-color:var(--secondary)}
+.ss-drop.drag-over{border-color:var(--accent);background:#eef0ea}
+ 
+input,textarea,select{background:var(--surface);border:1px solid #5f6b66;border-radius:var(--radius-control);min-height:44px;padding:8px 12px;font:inherit;color:var(--text)}
+input:hover,textarea:hover,select:hover{border-color:var(--secondary)}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+select{appearance:none}
+ 
+input[type=range]{accent-color:var(--accent);min-height:0;border:none}
+ 
+.ss-tool{display:grid;grid-template-columns:1fr 1fr}
+.ss-tool>*{min-width:0}
+ 
+html[data-state=""] .state-empty{display:block}
+html[data-state=""] .state-working,html[data-state=""] .state-success,html[data-state=""] .state-error{display:none}
+html[data-state="working"] .state-working{display:block}
+html[data-state="working"] .state-empty,html[data-state="working"] .state-success,html[data-state="working"] .state-error{display:none}
+html[data-state="success"] .state-success{display:block}
+html[data-state="success"] .state-empty,html[data-state="success"] .state-working,html[data-state="success"] .state-error{display:none}
+html[data-state="error"] .state-error{display:block}
+html[data-state="error"] .state-empty,html[data-state="error"] .state-working,html[data-state="error"] .state-success{display:none}
+ 
+.ss-progress{height:10px;background:var(--surface-alt);border-radius:4px;overflow:hidden}
+.ss-progress>div{height:100%;background:var(--accent);border-radius:4px}
+ 
+@media (max-width:900px){
+  .ss-tool{grid-template-columns:1fr}
+  html[data-state="working"] [data-part="input"],html[data-state="success"] [data-part="input"],html[data-state="error"] [data-part="input"]{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}

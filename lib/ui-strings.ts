@@ -17,8 +17,76 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "Skip to content",
+  menuLabel: "Menu",
+
+  // — the converter tool —
+  dropTitle: "Drop your resume here",
+  dropHint: "or choose a file",
+  chooseFileButton: "Choose file",
+  fileHint: "PDF or DOCX, up to 10 MB — read on your device, nothing is uploaded",
+  orSeparator: "or",
+  pasteToggle: "paste your resume text instead",
+  pasteToggleBack: "Use a file instead",
+  pasteLabel: "Your resume text",
+  pastePlaceholder: "Paste the full text of your resume here…",
+  pasteReady: "Text ready — convert it below",
+  startNotReady: "Add a PDF or DOCX file, or paste your resume text",
+  startReady: "Convert to ATS format",
+  startChoose: "Add a resume to convert",
+  workingTitle: "Converting your resume…",
+  progressLabel: "Conversion progress",
+  stageRead: "File read",
+  stageStructure: "Re-setting to one column",
+  stageBuild: "Building your DOCX",
+  resultTitle: "Your ATS version",
+  previewLabel: "Converted text",
+  previewScrollHint: "Scroll for the full text — the DOCX carries all of it.",
+  downloadDocx: "Download DOCX",
+  resetAction: "Convert another file",
+  warnColumns: "Two-column layout flattened into one reading order.",
+  fileChosen: "Chosen file",
+  emptyHint: "Your converted resume and its DOCX download appear here.",
+  privacyLine: "Your file never leaves this browser. Free conversion, no sign-up, unlimited times.",
+  errorTitle: "Couldn't convert this file",
+  errUnsupported:
+    "That file type can't be read. Choose a PDF or DOCX (an older .doc needs a save-as .docx first), or paste the text.",
+  errScanned:
+    "This PDF has no selectable text — it looks like a scan. Export a real PDF or DOCX from the app that made it, or paste the text.",
+  errLocked: "This PDF is password-protected. Remove the password and try again, or paste the text.",
+  errLarge: "This file is over {limit}. Pick a smaller file or paste the text instead.",
+  errEmpty: "No readable text came out of that file. If it's a scan, re-export it, or paste the text instead.",
+  errFailed:
+    "Something went wrong while reading this file. It's still chosen below — try again, or paste the text instead.",
+  retryAction: "Try again",
+  rechooseAction: "Choose another file",
+
+  // — the worked sample beside the tool —
+  sampleBadge: "Sample",
+  sampleTry: "Try this sample",
+  beforeLabel: "What a parser receives",
+  afterLabel: "What the converter returns",
+
+  // — the contact form —
+  contactEmailLabel: "Your email (for the reply)",
+  contactMessageLabel: "Your message",
+  contactSend: "Send the message",
+  contactSending: "Sending…",
+  contactEmailPlaceholder: "you@example.com",
+  contactMessagePlaceholder: "What you did, what you expected, and the page or file it involves…",
+  contactStored: "Message stored — we reply to {email}.",
+  contactErrInvalid: "Check the message and the reply address, then send it again.",
+  contactErrRate: "Too many messages just now — wait a minute and try again.",
+  contactErrStorage: "The inbox is briefly unavailable and your message was not stored. Please try again in a moment.",
+  contactErrNetwork: "The message did not leave your browser. Check your connection and send it again.",
+
+  // — pricing —
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  comingSoon: "Sales open at launch — nothing to buy today.",
+  pricingNotOnSale: "Not on sale today — pricing opens at launch.",
+  legalTryCta: "Convert a resume now — free, no sign-up",
+  faqTitle: "Frequently asked questions",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +96,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

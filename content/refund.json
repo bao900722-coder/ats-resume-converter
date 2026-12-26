@@ -1,33 +1,25 @@
 {
-  "title": "Refund Policy – Ats Resume Converter",
-  "description": "Refund terms for Ats Resume Converter plans: 14 days to request a refund, cancelling Pro keeps it until the period ends, the pass never auto-renews.",
+  "title": "Refund Policy — Ats Resume Converter",
+  "description": "Refund Policy for Ats Resume Converter: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "Short terms, so you know where you stand before you buy.",
+  "heroText": "This page states the refund policy for Ats Resume Converter. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "policy",
-      "title": "The policy",
-      "body": "If a rewrite does not do what the [pricing page](/pricing/) says, write to us through the [contact form](/contact/) within 14 days of the charge and we refund it. Tell us which plan and roughly when you paid."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "cancelling",
-      "title": "Cancelling Pro",
-      "body": "Cancel anytime from your account. Your plan runs to the end of the period you paid for, then stops. Cancelling is not a refund for time already used; refunds are for rewrites that fail as described above."
-    },
-    {
-      "id": "pass",
-      "title": "The 72-Hour Pass",
-      "body": "$7 once, 12 rewrites over 3 days, and it never renews. There is no later charge to cancel. The same 14-day refund applies if it does not work as described."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "WebPage",
     "name": "Refund Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Ats Resume Converter"
-    }
+    "dateModified": "2026-12-26"
   }
 }

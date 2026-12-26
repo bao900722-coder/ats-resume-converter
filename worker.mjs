@@ -19,6 +19,61 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+// This site's backend (backend-contract.md): the signed-in cloud-rewrite lane,
+// the payment routes, the contact form store, the analytics collector and the
+// IndexNow key file. The free conversion is entirely in-browser and never
+// touches any of these. Unknown /api/ paths answer JSON 404 — never the HTML
+// 404 page, which is for pages.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleRewrite } from "./backend/rewrite.mjs";
+import { handlePay } from "./backend/pay.mjs";
+import { handleContact } from "./backend/contact.mjs";
+import { handleEvents } from "./backend/events.mjs";
+
+function apiJson(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders },
+  });
+}
+
+async function handleApi(request, env, ctx) {
+  const { pathname } = new URL(request.url);
+  try {
+    if (pathname === "/indexnow-key.txt") {
+      const key = env.INDEXNOW_KEY;
+      if (!key) return new Response("missing\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+      return new Response(key + "\n", { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+    }
+    if (pathname === "/api/rewrite") {
+      if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+      return await handleRewrite(request, env, ctx);
+    }
+    if (pathname.startsWith("/api/pay/")) return await handlePay(request, env, ctx);
+    if (pathname === "/api/_site/contact") {
+      if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+      return await handleContact(request, env, ctx);
+    }
+    if (pathname === "/api/_site/events") {
+      if (request.method !== "POST") return apiJson({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+      return await handleEvents(request, env, ctx);
+    }
+    if (pathname.startsWith("/api/auth/")) {
+      const handled = await handleShipsiteAuth(request, env, { ctx });
+      if (handled) return handled;
+      // The sign-in bridge is not bound (free-first launch: no sign-in is
+      // offered on the site), so the kit answers nothing. Answer the config
+      // probe and every other auth path as JSON here, never HTML.
+      if (pathname === "/api/auth/config") return apiJson({ enabled: false, provider: "google", client_id_present: false });
+      return apiJson({ error: "not_found" }, 404);
+    }
+    return apiJson({ error: "not_found" }, 404);
+  } catch (error) {
+    console.error(`api_error:${pathname}:${error?.message ?? error}`);
+    return apiJson({ error: "internal_error" }, 500);
+  }
+}
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -202,7 +257,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    // The site's own backend answers /api/ routes and the IndexNow key file
+    // before the assets layer is consulted; the security headers below apply
+    // to its responses exactly as to pages.
+    const requestPath = new URL(request.url).pathname;
+    const response = requestPath === "/indexnow-key.txt" || requestPath === "/api" || requestPath.startsWith("/api/")
+      ? await handleApi(request, env, ctx)
+      : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
