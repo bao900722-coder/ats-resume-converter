@@ -210,12 +210,27 @@
       "copyContractRef": "copy:8d3eb7879aa610d78f54d1e1dd638de3b3a1af0520e45e6d295ee0d01c9010cd",
       "verdict": "not_applicable",
       "lastModified": "2026-12-26"
+    },
+    {
+      "path": "/ats-cv-converter/",
+      "contentKey": "ats-cv-converter",
+      "role": "tool_variant",
+      "title": "ATS CV Converter – Convert Your CV to ATS Format",
+      "description": "Convert a CV to an ATS-friendly format in your browser: single column, standard headings, clean DOCX download. Runs on your device, no upload, no sign-up.",
+      "index": true,
+      "navLabel": "ATS CV converter",
+      "lastModified": "2026-12-26",
+      "canonical": "/ats-cv-converter/"
     }
   ],
   "nav": [
     {
       "label": "Converter",
       "href": "/"
+    },
+    {
+      "label": "ATS CV converter",
+      "href": "/ats-cv-converter/"
     },
     {
       "label": "Pricing",
@@ -1069,6 +1084,10 @@
           "href": "/"
         },
         {
+          "label": "ATS CV converter",
+          "href": "/ats-cv-converter/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         },
@@ -1101,6 +1120,7 @@
     }
   ],
   "footerNote": "Free conversion runs in your browser and your file is never uploaded; Pro rewrites are processed in the cloud and deleted within 7 days. Ats Resume Converter is an independent tool, not affiliated with any ATS or job-board vendor.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1110,7 +1130,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-RXBRBBG0YF"
   },

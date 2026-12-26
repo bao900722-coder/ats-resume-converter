@@ -4,8 +4,8 @@
 import { zipSync } from "fflate";
 import type { Block } from "./reflow";
 
-export function docxFilename(sourceName: string | null): string {
-  const base = (sourceName ?? "resume")
+export function docxFilename(sourceName: string | null, fallback = "resume"): string {
+  const base = (sourceName ?? fallback)
     .replace(/\.[^.]+$/, "")
     .replace(/[^\w.-]+/g, "-")
     .replace(/^-+|-+$/g, "")
