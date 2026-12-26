@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "$7 a month equivalent, save 22%. Billed $84 yearly. 20 AI rewrites a month. Cancel anytime."
+          "body": "$7 a month equivalent, save 22%. Billed $84 yearly. Cancel anytime."
         },
         {
           "title": "72-Hour Pass",
@@ -102,8 +102,7 @@
             "recordKey": "plan-renew",
             "observedAt": "2026-12-26"
           }
-        ],
-        "lastCheckedAt": "2026-12-26"
+        ]
       }
     },
     {

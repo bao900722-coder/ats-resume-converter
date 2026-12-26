@@ -48,11 +48,6 @@ function ComparisonTable({ table }: { table: any }): React.ReactElement | null {
           </tbody>
         </table>
       </div>
-      {table.lastCheckedAt ? (
-        <p className="table-note">
-          Last checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
-        </p>
-      ) : null}
     </>
   );
 }
@@ -89,13 +84,14 @@ export default function PricingPage({ route, content, config }: PageProps) {
                         <a className="ss-primary plan-cta" href={freeCta.href}>
                           {freeCta.label}
                         </a>
-                      ) : (
-                        <p className="plan-paused">{strings.pricingNotOnSale}</p>
-                      )}
+                      ) : null}
                     </div>
                   );
                 })}
               </div>
+              {/* One paused-prices sentence for every paid card, said where the
+                  visitor picks a plan — not repeated inside each card. */}
+              <p className="plan-note">{strings.pricingNotOnSale}</p>
             </Section>
           ) : null}
           {comparison ? (

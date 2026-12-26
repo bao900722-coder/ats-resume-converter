@@ -57,11 +57,6 @@ function ChangeTable({ table }: { table: any }): React.ReactElement | null {
           </tbody>
         </table>
       </div>
-      {table.lastCheckedAt ? (
-        <p className="table-note">
-          Last checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
-        </p>
-      ) : null}
     </>
   );
 }

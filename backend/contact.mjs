@@ -48,11 +48,26 @@ export async function handleContact(request, env, ctx) {
     .catch(() => 0);
   if (used >= RATE_LIMIT_PER_HOUR) return json({ ok: false, error: "rate_limited" }, 429);
 
-  const id = crypto.randomUUID();
-  const createdAt = Date.now();
+  // Studio inbox contract (owner-accounts.md): id "msg_" + 16 lowercase hex,
+  // the page the form was sent from, the fields as one JSON payload, ISO time.
+  const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  let path = "/contact/";
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try {
+      const from = new URL(referer);
+      if (from.origin === url.origin) path = from.pathname;
+    } catch { /* keep the fallback */ }
+  }
+  const payload = { email, message };
+  const name = String(body?.name ?? "").trim();
+  if (name) payload.name = name;
+  const createdAt = new Date().toISOString();
   await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (id, message, email, created_at, read_flag) VALUES (?1, ?2, ?3, ?4, 0)")
-    .bind(id, message, email, createdAt)
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)")
+    .bind(id, path, JSON.stringify(payload), createdAt)
     .run();
   await env.DB
     .prepare(

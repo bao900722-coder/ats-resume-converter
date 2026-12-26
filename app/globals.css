@@ -53,6 +53,11 @@
   --muted: #55606a;
   --accent-ink: #7d1a15;
   --secondary-ink: #0f4144;
+  /* Tints of --accent (#b3261e): the soft fill and edge the recipe's tokens
+     list but never define — without these the not-ready run button and the
+     drag-over drop paint nothing and read as plain text. */
+  --accent-soft: #f7dedb;
+  --accent-line: #e8b7b2;
 }
 
 /* Skip link */
@@ -96,16 +101,11 @@
 .paste-block { display: grid; gap: 6px; }
 .ss-paste { width: 100%; min-height: 132px; resize: vertical; }
 .tool-start { width: 100%; }
-/* Not-ready primary: same shape and hue, lowered contrast — and still pressable,
-   so the press answers by pointing at the missing input (error state + hint line). */
-.tool-start[data-ready="false"] {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  border: 1px solid var(--accent-line);
-}
-.tool-start[data-ready="false"]:hover { background: color-mix(in srgb, var(--accent-soft) 86%, var(--accent)); }
-.tool-start[data-ready="false"]:active { background: color-mix(in srgb, var(--accent-soft) 76%, var(--accent)); }
-.tool-start .ss-primary { width: 100%; }
+/* The one primary action keeps the recipe's solid accent fill in every state
+   (data-ready included): a soft or unfilled run button read as plain text at
+   390px. Still pressable when not ready — the press answers by pointing at
+   the missing input (error state + hint line). */
+/* The one "Not on sale today" note under the plan grid (see .plan-note below). */
 .tool-privacy { margin: 0; font-size: 13px; color: var(--muted); }
 .result-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 
@@ -215,7 +215,7 @@ a.ss-primary { display: inline-flex; align-items: center; justify-content: cente
 .plan-price { margin: 0; font-family: var(--font-display); font-size: 25px; font-weight: 700; }
 .plan-rest { margin: 0; font-size: 14.5px; color: var(--muted); }
 .plan-cta { margin-top: auto; }
-.plan-paused { margin: auto 0 0; font-size: 14px; color: var(--muted); }
+.plan-note { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
 .page-end-cta { margin: 30px 0 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .table-caption { caption-side: top; text-align: left; font-size: 14px; color: var(--muted); padding-bottom: 8px; }
