@@ -127,6 +127,7 @@ export default function HomePage({ route, content, config }: PageProps) {
         ) : null}
         {closing ? (
           <Closing
+            id="closing"
             title={closing.title}
             line={
               <>

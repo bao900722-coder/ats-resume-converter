@@ -100,6 +100,29 @@
       }
     },
     {
+      "id": "why-single-column",
+      "title": "What an ATS actually reads",
+      "body": "An applicant tracking system is database software: it extracts the text of your resume, splits it into fields such as employer, title and dates, and ranks you against keywords before a recruiter opens anything. The software does not see design. Every visual cue you used is invisible to it.",
+      "items": [
+        {
+          "title": "It reads the text layer",
+          "body": "Resume parsing pulls raw text in reading order. Columns, tables and graphics shuffle that order, so your senior role can end up attached to your hobby list."
+        },
+        {
+          "title": "It splits content by headings",
+          "body": "Standard section headings are the signposts it uses to file each part. A heading drawn as an image leaves the parser guessing where Experience begins."
+        },
+        {
+          "title": "It matches keywords from the posting",
+          "body": "During ATS screening, titles and skills are compared against the job description. Content that never made it into the text layer cannot match anything."
+        },
+        {
+          "title": "A recruiter sees the parsed view",
+          "body": "Many systems show candidates as a flat profile built from the parsed fields, not your original layout. If parsing scrambled it, that flat profile is what the human reads."
+        }
+      ]
+    },
+    {
       "id": "limitations",
       "title": "What this tool does not do",
       "body": "The converter fixes structure and file format. It does not change your wording, invent achievements, or judge your content against a job description — rewording for a specific posting is the separate paid rewrite — and it cannot rescue a file whose text is not extractable. How a parser walks your file, field by field, is on the [ATS CV converter guide](/ats-cv-converter/)."
