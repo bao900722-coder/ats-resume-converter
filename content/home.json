@@ -1,0 +1,321 @@
+{
+  "title": "ATS Resume Converter – Free, No Sign-Up, In Your Browser",
+  "description": "Convert your resume to an ATS resume format in your browser: one column, standard headings, a clean DOCX download. Free, no sign-up, and your file never leaves your device.",
+  "h1": "ATS Resume Converter",
+  "heroText": "Paste your resume into the converter below and download it as a single-column, machine readable resume that an applicant tracking system can parse. The free conversion runs entirely in your browser: no sign-up, no daily limit, and your file is never uploaded to a server. Most rejection emails before any human reply come from formatting a parser cannot read, and this page exists to fix that in one step.",
+  "ctas": [
+    {
+      "label": "Convert your resume",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid rewrite adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Convert a resume now",
+      "body": "Choose a PDF or DOCX file below. The converter reads it on your device, rebuilds it as a single-column ATS resume format, and hands you a clean DOCX to download. Nothing is uploaded; the paid cloud rewrite, sold separately, is the only feature that ever sends your text anywhere."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the conversion works",
+      "body": "Four steps happen in your browser, usually in a few seconds. Each step removes one of the things that breaks resume parsing, so the file you download is a machine readable resume rather than a prettier copy of the original.",
+      "steps": [
+        {
+          "title": "1. Read the file",
+          "body": "For a PDF the page text is extracted with the same open-source engine Firefox uses to render PDFs, and a Word file is read directly. Scanned images of text cannot be read this way, which is why the tool asks for a file with selectable text."
+        },
+        {
+          "title": "2. Recognize the structure",
+          "body": "The converter identifies your name, the contact information header, work history, education and skills by their headings and layout. Two-column designs, text boxes and tables are flattened back into one reading order, which is where most resume parsing failures start."
+        },
+        {
+          "title": "3. Rebuild in one column",
+          "body": "Your content is rewritten into a single column resume with standard section headings a parser expects: Contact, Summary, Experience, Education, Skills. Icons, columns, sidebars and decorative graphics are dropped, because parsers read them out of order or not at all."
+        },
+        {
+          "title": "4. Download as DOCX",
+          "body": "The pdf to docx conversion gives you an editable ATS resume file format you can open in Word or Google Docs, adjust in a minute, and reuse for every application. Keep the DOCX as your master copy and export a fresh PDF from it when a posting asks for one."
+        }
+      ]
+    },
+    {
+      "id": "what-changes",
+      "title": "What the converter changes",
+      "body": "Every row below is a formatting choice that reads fine to a person and fails or scrambles in an applicant tracking system, with what the converted file does instead.",
+      "table": {
+        "caption": "Common formatting problems and what the converted file does",
+        "columns": [
+          "In your original file",
+          "Why parsers choke on it",
+          "In the converted file"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Two-column layout",
+              "Text is read across both columns, mixing jobs with skills",
+              "Single column, top to bottom"
+            ],
+            "status": "working",
+            "recordKey": "two-column",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Text inside tables or text boxes",
+              "Cell order is lost or ignored entirely",
+              "Plain paragraphs in reading order"
+            ],
+            "status": "working",
+            "recordKey": "tables",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Icons and graphics next to headings",
+              "No text for the parser to read",
+              "Standard section headings as text"
+            ],
+            "status": "working",
+            "recordKey": "icons",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Contact details in a sidebar",
+              "Phone and email may never be extracted",
+              "Contact information header at the top"
+            ],
+            "status": "working",
+            "recordKey": "contact-header",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Creative fonts and tight spacing",
+              "Characters map to wrong or missing glyphs",
+              "One plain, widely supported font"
+            ],
+            "status": "working",
+            "recordKey": "fonts",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Headers and footers with repeated info",
+              "Read in the wrong place or skipped",
+              "Everything in the main body"
+            ],
+            "status": "working",
+            "recordKey": "headers",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Multi-column skill charts",
+              "Skills lost between columns",
+              "A simple skills list"
+            ],
+            "status": "working",
+            "recordKey": "skills",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "PDF with selectable text missing",
+              "Nothing extractable to parse",
+              "DOCX output with real text"
+            ],
+            "status": "working",
+            "recordKey": "selectable-text",
+            "observedAt": "2026-12-26"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "why-single-column",
+      "title": "What an ATS actually reads",
+      "body": "An applicant tracking system is database software: it extracts the text of your resume, splits it into fields such as employer, title and dates, and ranks you against keywords before a recruiter opens anything. The software does not see design. Every visual cue you used is invisible to it.",
+      "items": [
+        {
+          "title": "It reads the text layer",
+          "body": "Resume parsing pulls raw text in reading order. Columns, tables and graphics shuffle that order, so your senior role can end up attached to your hobby list."
+        },
+        {
+          "title": "It splits content by headings",
+          "body": "Standard section headings are the signposts it uses to file each part. A heading drawn as an image leaves the parser guessing where Experience begins."
+        },
+        {
+          "title": "It matches keywords from the posting",
+          "body": "During ATS screening, titles and skills are compared against the job description. Content that never made it into the text layer cannot match anything."
+        },
+        {
+          "title": "A recruiter sees the parsed view",
+          "body": "Many systems show candidates as a flat profile built from the parsed fields, not your original layout. If parsing scrambled it, that flat profile is what the human reads."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this tool does not do",
+      "body": "The converter fixes structure and file format. It does not change your wording, invent achievements, or judge your content against a job description, and it cannot rescue a file whose text is not extractable.",
+      "items": [
+        {
+          "title": "No rewriting",
+          "body": "Your sentences stay your sentences. Rewording for a specific posting is a separate paid feature that runs on a server, not part of the free conversion."
+        },
+        {
+          "title": "No content advice",
+          "body": "It will not tell you a bullet is weak or a skill is missing. That judgment needs a job description and is left to you or to the paid rewrite."
+        },
+        {
+          "title": "No scanned files",
+          "body": "A resume exported as images has no text layer to read. Export a real PDF or DOCX from the app that made it and convert that instead."
+        },
+        {
+          "title": "No design preservation",
+          "body": "Deliberately. A parsed-friendly file is plain by design; keep your styled original for email and printing, and send the converted file where a system screens it."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready when you are",
+      "body": "The converter is at the top of this page, and a conversion takes seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the ATS resume converter really free?",
+      "answer": "Yes. The conversion is free and needs no account: it runs on your own device, so your file is never uploaded and there is no counter to watch. The only paid feature is a cloud AI rewrite of your wording, sold as a plan on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Which file formats can I convert?",
+      "answer": "PDF and DOCX in, DOCX out. The DOCX output is the ATS resume file format most application forms accept, and it stays editable so you can fix a line before submitting. If your only copy is a scanned PDF, re-export it from the original app first; a scanned image has no text to convert."
+    },
+    {
+      "question": "What happens to my resume file?",
+      "answer": "In the free conversion, nothing leaves your device: the file is read and converted inside your browser, and no copy is kept anywhere. The paid cloud rewrite is the one exception, because it sends your text to a server to be reworded. The details are on the [privacy policy](/privacy/) page."
+    },
+    {
+      "question": "Why single column? Why not keep my design?",
+      "answer": "Design is invisible to the software screening you and harmful when it scrambles the reading order. A single column resume with plain headings parses cleanly, and recruiters are used to reading exactly that. Keep your styled version for direct email; apply with the converted one."
+    },
+    {
+      "question": "How is this different from other resume tools?",
+      "answer": "Most tools in this space show a free score and keep the useful output behind sign-in or a subscription: as of 26 Dec 2026, [Enhancv](https://enhancv.com/pricing/) gates download and score details behind its paid tier, and [ResumeAdapter](https://www.resumeadapter.com/pricing) requires a sign-in for the first scan. Here the full conversion, the part that decides whether your resume parses, is free and finished on your device."
+    },
+    {
+      "question": "The converted resume looks wrong. What should I do?",
+      "answer": "Tell us what went in and what came out. Parsing unusual layouts is not perfect, and every report of a broken conversion helps improve it. Use the form on the [contact page](/contact/) and include the file type and a short description of what is missing or out of order; do not attach the resume itself."
+    },
+    {
+      "question": "Can I cancel or get a refund on the paid plan?",
+      "answer": "Yes. Paid plans are billed through a hosted checkout and can be cancelled at any time, and the refund terms are stated in the [terms of service](/terms/). The free conversion never requires payment, so trying it first costs you nothing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ats Resume Converter",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Converts a PDF or DOCX resume into a single-column, ATS-friendly DOCX in the visitor's browser. The conversion is free and runs locally; an optional paid cloud rewrite rewords the text.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "description": "20 AI rewrites per month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "84.00",
+            "priceCurrency": "USD",
+            "description": "20 AI rewrites per month, billed yearly"
+          },
+          {
+            "@type": "Offer",
+            "name": "72-Hour Pass",
+            "price": "7.00",
+            "priceCurrency": "USD",
+            "description": "12 AI rewrites over 3 days"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the ATS resume converter really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The conversion is free and needs no account: it runs on your own device, so your file is never uploaded and there is no counter to watch. The only paid feature is a cloud AI rewrite of your wording, sold as a plan on the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file formats can I convert?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PDF and DOCX in, DOCX out. The DOCX output is the resume file format most application forms accept, and it stays editable. A scanned PDF has no text to convert; re-export a real file from the original app first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my resume file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the free conversion, nothing leaves your device: the file is read and converted inside your browser, and no copy is kept anywhere. The paid cloud rewrite sends your text to a server; details are on the privacy policy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why single column? Why not keep my design?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Design is invisible to the software screening you and harmful when it scrambles the reading order. A single column resume with plain headings parses cleanly. Keep your styled version for direct email; apply with the converted one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this different from other resume tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most tools show a free score and keep the useful output behind sign-in or a subscription. Here the full conversion, the part that decides whether your resume parses, is free and finished on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "The converted resume looks wrong. What should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the form on the contact page and include the file type and a short description of what is missing or out of order. Every report of a broken conversion helps improve it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel or get a refund on the paid plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paid plans are billed through a hosted checkout and can be cancelled at any time, and the refund terms are stated in the terms of service. The free conversion never requires payment."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

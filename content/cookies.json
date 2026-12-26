@@ -1,0 +1,28 @@
+{
+  "title": "Cookies – Ats Resume Converter",
+  "description": "Ats Resume Converter uses only the cookies the site needs to run: your session and payment flow. No advertising or tracking cookies.",
+  "h1": "Cookies",
+  "heroText": "What this site stores in your browser, and nothing else.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "essential",
+      "title": "Essential cookies only",
+      "body": "We set cookies to keep you signed in and to carry the payment flow through to Stripe. That is the full list. No analytics, advertising, or cross-site tracking cookies."
+    },
+    {
+      "id": "managing",
+      "title": "Managing them",
+      "body": "Blocking essential cookies breaks sign-in and checkout, so the site needs them. You can clear them any time in your browser settings."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Cookies",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ats Resume Converter"
+    }
+  }
+}

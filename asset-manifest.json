@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/entities/two-column.svg",
+    "/images/entities/tables.svg",
+    "/images/entities/icons.svg",
+    "/images/entities/contact-header.svg",
+    "/images/entities/fonts.svg",
+    "/images/entities/headers.svg",
+    "/images/entities/skills.svg",
+    "/images/entities/selectable-text.svg",
+    "/images/entities/plan-rewrites.svg",
+    "/images/entities/plan-browser.svg",
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-upload.svg",
+    "/images/entities/plan-renew.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Privacy Policy – Ats Resume Converter",
+  "description": "How Ats Resume Converter handles your resume: free conversion runs in your browser, cloud rewrites upload your input, payments go through Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers the free conversion and the paid AI rewrite, because they handle your file differently.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-conversion",
+      "title": "Free conversion",
+      "body": "Your file is processed on your own device. The file itself is never uploaded to us."
+    },
+    {
+      "id": "ai-rewrites",
+      "title": "AI rewrites",
+      "body": "A paid rewrite sends your resume text and the job posting to our server, where the rewrite is generated, and sends the result back. We keep the input only as long as needed to produce and deliver your result."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by Stripe. Card details go to Stripe, not to us. We see your email, the plan, and the payment status."
+    },
+    {
+      "id": "sharing",
+      "title": "Sharing and disclosure",
+      "body": "We share data with service providers who run parts of the site (hosting, the AI provider behind rewrites, Stripe for payments). We disclose data when the law requires it, and in the event of a business transfer to the acquiring party."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "Ask us to delete your account data through the [contact form](/contact/), naming the email on the account, and we delete it and confirm."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ats Resume Converter"
+    }
+  }
+}

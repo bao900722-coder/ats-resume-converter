@@ -1,0 +1,1092 @@
+{
+  "title": "ATS Resume Converter – Convert Your Resume to ATS Format Free",
+  "description": "Convert your resume to a clean single-column ATS format in your browser. Upload PDF or DOCX, preview and download free — no sign-up, your file never leaves your device.",
+  "brandName": "Ats Resume Converter",
+  "domain": "ats-resume-converter.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "ATS Resume Converter – Free, No Sign-Up, In Your Browser",
+    "description": "Convert your resume to an ATS resume format in your browser: one column, standard headings, a clean DOCX download. Free, no sign-up, and your file never leaves your device.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "ATS Resume Converter",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "bbd386fec89f1a26826efbf9caa738f0dbf599a83f87abe11904682db7dbf90e",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:6d93a804b74cefb7cab1dea104db0a67b4f7fe9836372d1118f152f393f0cec0",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Ats Resume Converter",
+    "description": "Free conversion stays free. Pro is $9 a month for 20 AI rewrites, with $4.50 first month, $84 yearly, or a $7 72-hour pass.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "cef2b3ef5dad551c0051a7fe0bac7c89204af32dc5f6e63400bf1cd0f8662dc3",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:3b2f4fdb11ea1f3c763f5d290bc88772e705ce8f69d7e6a45c2489823d71a83c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Ats Resume Converter",
+    "description": "Write to Ats Resume Converter about a wrong result, a billing question, or deleting your data. Tell us what you used and what you expected.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a8d8872d568a90b5f885998755273245f35b9e5a212f5b491c9b1dc040e821f6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:eb230e3befa986d1671c2af53716f9e810a7c5a1fd665c20782d63c75ff6f11c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Ats Resume Converter",
+    "description": "How Ats Resume Converter handles your resume: free conversion runs in your browser, cloud rewrites upload your input, payments go through Stripe.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "610d2f3dfabe88e519dcf2db454183ab3f0683ff6edffb3a714e21ff53173361",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9e2bcdad7430e7a562381101dd04a5f6fdc22cc260f05f1361f8f6399bd5f1da",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Ats Resume Converter",
+    "description": "The terms for using Ats Resume Converter: the free browser conversion, paid AI rewrite plans, billing, cancellation and termination.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Service",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2783035a68ccdd3c96a671b6f276f7909532447e3e6ff6811ded0828c686708e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:adba33cdac00d347859cc6d6aa938b64974d6d793df9b5e7a7b289c909104e55",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies – Ats Resume Converter",
+    "description": "Ats Resume Converter uses only the cookies the site needs to run: your session and payment flow. No advertising or tracking cookies.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies – Ats Resume Converter",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "215f9d6c97b85e078696bccd55addbc108fef256b59d5ecf4f5aecd97a3bd10d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6d64eac2c6703dd4798c52a4fd80feaa21ede283966210ab6061ac7426cf72ab",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy – Ats Resume Converter",
+    "description": "Refund terms for Ats Resume Converter plans: 14 days to request a refund, cancelling Pro keeps it until the period ends, the pass never auto-renews.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy – Ats Resume Converter",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "77ad09da7f5b90827271ab680bbd03427e904fd899e17728488d7abc2e95de5f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8d3eb7879aa610d78f54d1e1dd638de3b3a1af0520e45e6d295ee0d01c9010cd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-26"
+  }
+],
+  "nav": [
+  {
+    "label": "Converter",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f2f4f3",
+  "surface": "#ffffff",
+  "text": "#1e2830",
+  "accent": "#b3261e",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "Tool-stage pages: one bounded white bench on a paper-grey gr",
+  "navigationModel": "Header with the mark and wordmark left, three links grouped",
+  "heroComposition": "One compact h1 line reading as the tool's title, then the to",
+  "radiusFamily": "One soft family: 12px panels and the tool frame, 8px control",
+  "buttonGeometry": "Flat fills only, no gradients or shadows; solid editor-red r",
+  "surfaceTreatment": "Panels are white fills one tone step above the cool paper gr",
+  "backgroundTexture": "None drawn: the ground is flat cool paper-grey; the only liv",
+  "dataDisplay": "Results as a single-column page preview with the original's",
+  "iconLanguage": "Simple 2px stroked marks in one line weight: upload arrow, d",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "what-changes",
+    "why-single-column",
+    "limitations",
+    "closing"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "The column-collapse fold: result blocks settle from two colu",
+    "Press answers: the primary button deepens its red on :active",
+    "Stage line while converting: a short progress bar and the st"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#f2f4f3",
+    "surface": "#ffffff",
+    "text": "#1e2830",
+    "accent": "#b3261e",
+    "secondary": "#14585c",
+    "gradient": {
+      "angle": 195,
+      "from": "#eadbd9",
+      "to": "#dfb6b3"
+    },
+    "font": "'Hanken Grotesk',system-ui,sans-serif",
+    "headingFont": "'Sora','Hanken Grotesk',system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "One compact title line only; nothing sits between it and the",
+    "tool": "One bounded white bench, split input left / result right, si"
+  },
+  "aestheticDirection": "plain page, marked",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.05,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.9,
+      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "One column, every reader.",
+    "lede": "Upload your resume and get a single-column ATS version in your browser — free, no sign-up, your file never leaves your device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact h1 line reading as the tool's title; nothing els",
+        "source": "tool",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "one white bench filling the screen: left part the drop zone",
+        "source": "tool",
+        "collapse": "stack",
+        "capability": "ats-convert",
+        "motion": "the result's column-collapse preview folds from two cramped"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plain numbered steps, no card boxes",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "span": 5,
+            "sticky": true,
+            "children": [
+              {
+                "type": "prose",
+                "source": "limitations",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "media",
+            "variant": "the column-collapse figure at column width with a small capt",
+            "source": "what-changes"
+          },
+          {
+            "type": "prose",
+            "source": "what-changes"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "why-single-column"
+      },
+      {
+        "type": "actions",
+        "variant": "one line whose single button reads the tool's own verb and l",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact headline line, then the billing toggle"
+        },
+        {
+          "type": "cards",
+          "variant": "three plan cards side by side: Free, Pro, 72-Hour Pass; the",
+          "source": "plans",
+          "collapse": "stack"
+        },
+        {
+          "type": "table",
+          "variant": "one comparison table grouped under small row headings, recom",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "variant": "collapsed questions on billing, cancelling and refunds, one",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact headline naming the page"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "what-to-write"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "expect"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "what-we-cannot-help-with",
+                      "emphasis": "quiet"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact one-line document title"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "free-conversion"
+            },
+            {
+              "type": "prose",
+              "source": "ai-rewrites"
+            },
+            {
+              "type": "prose",
+              "source": "payments"
+            },
+            {
+              "type": "prose",
+              "source": "sharing"
+            },
+            {
+              "type": "prose",
+              "source": "your-choices"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact one-line document title"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "service"
+            },
+            {
+              "type": "prose",
+              "source": "billing"
+            },
+            {
+              "type": "prose",
+              "source": "acceptable-use"
+            },
+            {
+              "type": "prose",
+              "source": "no-guarantee"
+            },
+            {
+              "type": "prose",
+              "source": "termination"
+            },
+            {
+              "type": "prose",
+              "source": "liability"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact one-line document title"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "essential"
+            },
+            {
+              "type": "prose",
+              "source": "managing"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact one-line document title"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "policy"
+            },
+            {
+              "type": "prose",
+              "source": "cancelling"
+            },
+            {
+              "type": "prose",
+              "source": "pass"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact h1 line reading as the tool's title; nothing els",
+          "source": "tool",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "one white bench filling the screen: left part the drop zone",
+          "source": "tool",
+          "collapse": "stack",
+          "capability": "ats-convert",
+          "motion": "the result's column-collapse preview folds from two cramped"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain numbered steps, no card boxes",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limitations",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "media",
+              "variant": "the column-collapse figure at column width with a small capt",
+              "source": "what-changes"
+            },
+            {
+              "type": "prose",
+              "source": "what-changes"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "why-single-column"
+        },
+        {
+          "type": "actions",
+          "variant": "one line whose single button reads the tool's own verb and l",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "ats-convert",
+    "title": "ATS Resume Converter",
+    "jtbd": "Reads an uploaded resume (PDF or DOCX) or pasted resume text entirely in the visitor's browser, extracts the content in reading order, strips multi-column, table and text-box layout into one single column keeping names, dates, contact lines",
+    "inputs": [
+      {
+        "id": "resume",
+        "kind": "file",
+        "label": "Your resume (PDF or DOCX)",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "a 1-3 page resume PDF or DOCX exported from Word, Canva or Google Docs, under 10 MB"
+        }
+      },
+      {
+        "id": "paste",
+        "kind": "text",
+        "label": "Or paste your resume text",
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "the full text of a 1-3 page resume, 500-3000 characters"
+        }
+      }
+    ],
+    "output": {
+      "label": "Single-column ATS resume",
+      "description": "The re-set single-column text rendered as a live preview beside the input with the column-collapse marking, plus a Download DOCX button; on parse failure an actionable error names what failed, keeps t"
+    },
+    "acceptance": [
+      {
+        "id": "file-convert",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "JANE DOE"
+          },
+          {
+            "kind": "contains",
+            "value": "jane.doe@example.com"
+          },
+          {
+            "kind": "contains",
+            "value": "Barista 2021-2024"
+          },
+          {
+            "kind": "contains",
+            "value": "B.A. UVM"
+          }
+        ],
+        "files": {
+          "resume": {
+            "name": "sample-resume.txt",
+            "mimeType": "text/plain",
+            "base64": "akFuRSBET0UKamFuZS5kb2VAZXhhbXBsZS5jb20KRVhQRVJJRU5DRSAKQmFyaXN0aXN0YSAyMDIxLTIwMjQKREVHUkVFUwpCLkEuIFVWTQpTS0lMTFMgIApFRXNwcmVzc28gUE9T"
+          }
+        }
+      },
+      {
+        "id": "paste-convert",
+        "given": {
+          "paste": "JANE DOE\njane.doe@example.com\nEXPERIENCE\nBarista 2021-2024\nEDUCATION\nB.A. UVM\nSKILLS\nEspresso POS"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "JANE DOE"
+          },
+          {
+            "kind": "contains",
+            "value": "EXPERIENCE"
+          },
+          {
+            "kind": "contains",
+            "value": "Espresso POS"
+          }
+        ]
+      },
+      {
+        "id": "empty-error",
+        "given": {
+          "paste": " "
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Add a PDF or DOCX file, or paste your resume text"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Free conversion uses pdf.js (Mozilla, ev_032) and mammoth.js (ev_033) loaded in the visitor's own browser; no resume bytes leave the device. The paid cloud rewrite is a separate signed-in lane and is"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"],"reviewPricing":true},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "bf46da0770ea908dd89e5b9e6fd256265741977e60d5244ce470493f3ded2ef5",
+  "assetPlan": [
+  {
+    "path": "/images/entities/two-column.svg",
+    "subject": "Two-column layout",
+    "purpose": "",
+    "alt": "Two-column layout",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "two-column",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tables.svg",
+    "subject": "Text inside tables or text boxes",
+    "purpose": "",
+    "alt": "Text inside tables or text boxes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tables",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/icons.svg",
+    "subject": "Icons and graphics next to headings",
+    "purpose": "",
+    "alt": "Icons and graphics next to headings",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "icons",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/contact-header.svg",
+    "subject": "Contact details in a sidebar",
+    "purpose": "",
+    "alt": "Contact details in a sidebar",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "contact-header",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fonts.svg",
+    "subject": "Creative fonts and tight spacing",
+    "purpose": "",
+    "alt": "Creative fonts and tight spacing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fonts",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/headers.svg",
+    "subject": "Headers and footers with repeated info",
+    "purpose": "",
+    "alt": "Headers and footers with repeated info",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "headers",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/skills.svg",
+    "subject": "Multi-column skill charts",
+    "purpose": "",
+    "alt": "Multi-column skill charts",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "skills",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/selectable-text.svg",
+    "subject": "PDF with selectable text missing",
+    "purpose": "",
+    "alt": "PDF with selectable text missing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "selectable-text",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-rewrites.svg",
+    "subject": "AI rewrites",
+    "purpose": "",
+    "alt": "AI rewrites",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-rewrites",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-browser.svg",
+    "subject": "Browser conversion",
+    "purpose": "",
+    "alt": "Browser conversion",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-browser",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-upload.svg",
+    "subject": "Your file",
+    "purpose": "",
+    "alt": "Your file",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-upload",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-renew.svg",
+    "subject": "Renews",
+    "purpose": "",
+    "alt": "Renews",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-renew",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{\n  --background:#f2f4f3;--surface:#ffffff;--text:#1e2830;--accent:#b3261e;--secondary:#14585c;\n  --line:#c9d2cd;--surface-alt:#e7ebe8;--radius:12px;--radius-control:8px;\n  --font-body:'Hanken Grotesk',system-ui,sans-serif;--font-display:'Sora','Hanken Grotesk',sans-serif;\n}\nhtml{font-family:var(--font-body);color:var(--text);background:var(--background);line-height:1.6}\n::selection{background:#f7c948;color:var(--text)}\n:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n \n \n \n.ss-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-control);min-height:48px;font:inherit;font-weight:600;cursor:pointer;transition:background .15s}\n.ss-primary:hover{background:#96201a}\n.ss-primary:active{background:#7d1a15}\n.ss-primary[aria-disabled=\"true\"]{opacity:.55;cursor:not-allowed;background:var(--accent)}\nbutton.ss-secondary,.ss-secondary-btn{background:var(--surface);color:var(--text);border:1px solid #5f6b66;border-radius:var(--radius-control);min-height:44px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}\nbutton.ss-secondary:hover,.ss-secondary-btn:hover{border-color:var(--text);color:var(--secondary)}\nbutton.ss-secondary:active,.ss-secondary-btn:active{background:var(--surface-alt)}\n.quiet-action{background:none;border:none;padding:0;min-height:24px;font:inherit;font-size:14px;color:var(--secondary);text-decoration:underline;cursor:pointer}\n.quiet-action:hover{color:var(--accent)}\n.quiet-action:active{color:#7d1a15}\n \n.ss-drop{border:2px solid var(--line);border-radius:var(--radius);background:var(--surface-alt);transition:border-color .15s,background .15s}\n.ss-drop:hover{border-color:var(--secondary)}\n.ss-drop.drag-over{border-color:var(--accent);background:#eef0ea}\n \ninput,textarea,select{background:var(--surface);border:1px solid #5f6b66;border-radius:var(--radius-control);min-height:44px;padding:8px 12px;font:inherit;color:var(--text)}\ninput:hover,textarea:hover,select:hover{border-color:var(--secondary)}\ninput:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}\nselect{appearance:none}\n \ninput[type=range]{accent-color:var(--accent);min-height:0;border:none}\n \n.ss-tool{display:grid;grid-template-columns:1fr 1fr}\n.ss-tool>*{min-width:0}\n \nhtml[data-state=\"\"] .state-empty{display:block}\nhtml[data-state=\"\"] .state-working,html[data-state=\"\"] .state-done,html[data-state=\"\"] .state-error{display:none}\nhtml[data-state=\"working\"] .state-working{display:block}\nhtml[data-state=\"working\"] .state-empty,html[data-state=\"working\"] .state-done,html[data-state=\"working\"] .state-error{display:none}\nhtml[data-state=\"done\"] .state-done{display:block}\nhtml[data-state=\"done\"] .state-empty,html[data-state=\"done\"] .state-working,html[data-state=\"done\"] .state-error{display:none}\nhtml[data-state=\"error\"] .state-error{display:block}\nhtml[data-state=\"error\"] .state-empty,html[data-state=\"error\"] .state-working,html[data-state=\"error\"] .state-done{display:none}\n \n.ss-progress{height:10px;background:var(--surface-alt);border-radius:4px;overflow:hidden}\n.ss-progress>div{height:100%;background:var(--accent);border-radius:4px}\n \n@media (max-width:900px){\n  .ss-tool{grid-template-columns:1fr}\n  html[data-state=\"working\"] [data-part=\"input\"],html[data-state=\"done\"] [data-part=\"input\"],html[data-state=\"error\"] [data-part=\"input\"]{display:none}\n}\n@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "ats-convert"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "ATS Resume Converter",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Free conversion runs in your browser and your file is never uploaded; Pro rewrites are processed in the cloud and deleted within 7 days. Ats Resume Converter is an independent tool, not affiliated with any ATS or job-board vendor."
+}

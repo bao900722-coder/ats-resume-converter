@@ -1,0 +1,206 @@
+{
+  "title": "Pricing – Ats Resume Converter",
+  "description": "Free conversion stays free. Pro is $9 a month for 20 AI rewrites, with $4.50 first month, $84 yearly, or a $7 72-hour pass.",
+  "h1": "Ats Resume Converter pricing",
+  "heroText": "Converting a resume to an ATS-friendly format is free and stays free. The paid plans are for the AI rewrite: it reworks your sections for one job posting while keeping a single column resume layout that parsers can read.",
+  "ctas": [
+    {
+      "label": "Convert my resume free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Three ways to pay for AI rewrites. Pick a pass for one application deadline, a month for an active search, the year for the long one. Every price below is what you pay today.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Convert your file in your browser, no sign-up, no limit on conversions. Nothing is uploaded. The AI rewrite is not included."
+        },
+        {
+          "title": "Pro",
+          "body": "$4.50 for your first month, then $9 a month. 20 AI rewrites a month. New customers only for the intro price. Cancel anytime."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$7 a month equivalent, save 22%. Billed $84 yearly. 20 AI rewrites a month. Cancel anytime."
+        },
+        {
+          "title": "72-Hour Pass",
+          "body": "$7 once. 12 AI rewrites over 3 days. No subscription, no auto-renew. Made for the week your applications are due."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The rows below are the whole difference.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro",
+          "Pro yearly",
+          "72-Hour Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "AI rewrites",
+              "None",
+              "20 a month",
+              "20 a month"
+            ],
+            "status": "working",
+            "recordKey": "plan-rewrites",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Browser conversion",
+              "No stated cap",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "plan-browser",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9 a month",
+              "$84 a year"
+            ],
+            "status": "working",
+            "recordKey": "plan-price",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Your file",
+              "Never uploaded",
+              "Input sent to our server for the rewrite",
+              "Input sent to our server for the rewrite"
+            ],
+            "status": "working",
+            "recordKey": "plan-upload",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "Renews",
+              "No",
+              "Monthly until cancelled",
+              "Yearly until cancelled"
+            ],
+            "status": "working",
+            "recordKey": "plan-renew",
+            "observedAt": "2026-12-26"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, answered below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does an AI rewrite do that the free conversion does not?",
+      "answer": "The free conversion reformats your file into plain text formatting a parser can read: a contact information header at the top, standard section headings, no columns or tables. The AI rewrite goes further and rewrites your bullet points against the job posting you give it, so the same experience reads as a match. The layout work is free; the writing work is what the plans sell."
+    },
+    {
+      "question": "How do I cancel Pro?",
+      "answer": "Cancel anytime from your account. The plan stays active until the end of the period you paid for, and no further charge happens after that. There is no cancellation fee."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes. If a rewrite does not work as described, write to us within 14 days of the charge through the [contact form](/contact/) and we refund it. Details are on the [refund policy page](/refund/)."
+    },
+    {
+      "question": "What happens when my 72-Hour Pass ends?",
+      "answer": "After 3 days the pass simply ends. Nothing renews, nothing is charged again, and unused rewrites do not carry over. If you need more, buy another pass or switch to Pro."
+    },
+    {
+      "question": "Will an ATS-friendly resume get me interviews?",
+      "answer": "We cannot promise that. A machine readable resume gets parsed correctly, which is step one of ATS screening. Whether you get called depends on your experience and how well it matches the job. We sell formatting and rewriting, not outcomes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ats Resume Converter",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "84.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "72-Hour Pass",
+            "price": "7.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel anytime from your account. The plan stays active until the end of the period you paid for, and no further charge happens after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If a rewrite does not work as described, write to us within 14 days of the charge through the contact form and we refund it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

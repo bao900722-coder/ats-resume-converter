@@ -1,0 +1,16 @@
+{
+  "name": "Ats Resume Converter",
+  "short_name": "Ats Resume Converter",
+  "description": "Convert your resume to a clean single-column ATS format in your browser. Upload PDF or DOCX, preview and download free — no sign-up, your file never leaves your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f4f3",
+  "theme_color": "#f2f4f3",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Contact Ats Resume Converter",
+  "description": "Write to Ats Resume Converter about a wrong result, a billing question, or deleting your data. Tell us what you used and what you expected.",
+  "h1": "Contact Ats Resume Converter",
+  "heroText": "One form below, read by the site's owner. Tell us what you were doing and what went wrong, and you will get an answer.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Attach or describe the file you converted and say what you expected instead. That is the minimum we need to reproduce the problem. Include your email so we can reply."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "Say which plan you bought and roughly when the charge happened. We can check payments and answer questions about the [intro price, the yearly plan, or the pass](/pricing/)."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Say you want your data deleted and use the email address tied to the account, as described in the [privacy policy](/privacy/). We remove it and confirm."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We do not write resume content for you, we cannot guarantee any interview or job offer, and we cannot recover a file you did not save. Advice on which jobs to apply for is outside this site too."
+    },
+    {
+      "id": "expect",
+      "title": "When to expect an answer",
+      "body": "Usually within a few days. Urgent deadline questions about a plan are best asked before you buy, not at 11 pm before an application is due."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Contact Ats Resume Converter",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ats Resume Converter"
+    }
+  }
+}

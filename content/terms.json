@@ -1,0 +1,48 @@
+{
+  "title": "Terms of Service – Ats Resume Converter",
+  "description": "The terms for using Ats Resume Converter: the free browser conversion, paid AI rewrite plans, billing, cancellation and termination.",
+  "h1": "Terms of Service",
+  "heroText": "By using the site you accept these terms.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "Ats Resume Converter converts resume files into a format applicant tracking systems can parse, free, in your browser. Paid plans add AI rewrites tailored to a job posting."
+    },
+    {
+      "id": "billing",
+      "title": "Plans and billing",
+      "body": "Pro is $9 a month or $84 a year for 20 AI rewrites a month. The 72-Hour Pass is $7 once for 12 rewrites over 3 days. Subscriptions renew until cancelled and cancel anytime from your account."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the service for your own resumes. Do not upload files you have no right to use, and do not resell the output."
+    },
+    {
+      "id": "no-guarantee",
+      "title": "No outcome guarantee",
+      "body": "We make no promise that a converted or rewritten resume passes any specific system or leads to an interview."
+    },
+    {
+      "id": "termination",
+      "title": "Term and termination",
+      "body": "You may stop using the service at any time. If you breach these terms, we may suspend or end your access, cancel remaining rewrites on your plan without refund where the breach caused the issue, and decline further support."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The service is provided as is. To the extent the law allows, we are not liable for indirect losses, including missed application deadlines."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ats Resume Converter"
+    }
+  }
+}
