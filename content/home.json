@@ -2,7 +2,7 @@
   "title": "ATS Resume Converter – Free, No Sign-Up, In Your Browser",
   "description": "Convert your resume to an ATS resume format in your browser: one column, standard headings, a clean DOCX download. Free, no sign-up, and your file never leaves your device.",
   "h1": "ATS Resume Converter",
-  "heroText": "Paste your resume into the converter below and download it as a single-column, machine readable resume that an applicant tracking system can parse. The free conversion runs entirely in your browser: no sign-up, no daily limit, and your file is never uploaded to a server.",
+  "heroText": "The free conversion needs no sign-up and has no daily limit.",
   "ctas": [
     {
       "label": "Convert your resume",
@@ -28,7 +28,7 @@
       "steps": [
         {
           "title": "1. Read the file",
-          "body": "The page text of a PDF is extracted with the same open-source engine Firefox uses to render PDFs; a Word file is read directly."
+          "body": "A PDF's page text is extracted locally; a Word file is read directly."
         },
         {
           "title": "2. Recognize the structure",
@@ -36,11 +36,11 @@
         },
         {
           "title": "3. Rebuild in one column",
-          "body": "Your content is re-laid as a single column resume under standard section headings a parser expects: Contact, Summary, Experience, Education, Skills."
+          "body": "Your content is re-laid as a single column under standard headings a parser expects: Contact, Summary, Experience, Education, Skills."
         },
         {
           "title": "4. Download as DOCX",
-          "body": "The DOCX output is an editable ATS resume file format: open it in Word or Google Docs, keep it as your master copy, and export a fresh PDF when a posting asks for one."
+          "body": "The DOCX is editable: open it in Word or Google Docs, keep it as your master copy, and export a fresh PDF when a posting asks for one."
         }
       ]
     },
@@ -100,32 +100,9 @@
       }
     },
     {
-      "id": "why-single-column",
-      "title": "What an ATS actually reads",
-      "body": "An applicant tracking system is database software: it extracts the text of your resume, splits it into fields such as employer, title and dates, and ranks you against keywords before a recruiter opens anything. The software does not see design, and most rejection emails before any human reply come from formatting a parser cannot read. How a parser walks your file is on the [ATS CV converter guide](/ats-cv-converter/)."
-    },
-    {
       "id": "limitations",
       "title": "What this tool does not do",
-      "body": "The converter fixes structure and file format. It does not change your wording, invent achievements, or judge your content against a job description, and it cannot rescue a file whose text is not extractable.",
-      "items": [
-        {
-          "title": "No rewriting",
-          "body": "Your sentences stay your sentences; rewording for a specific posting is the separate paid rewrite."
-        },
-        {
-          "title": "No content advice",
-          "body": "It will not judge a bullet or a missing skill — that needs a job description and stays with you or the paid rewrite."
-        },
-        {
-          "title": "No scanned files",
-          "body": "A resume exported as images has no text layer to read; export a real PDF or DOCX from the app that made it."
-        },
-        {
-          "title": "No design preservation",
-          "body": "A parser-friendly file is plain by design; keep your styled original for email and printing."
-        }
-      ]
+      "body": "The converter fixes structure and file format. It does not change your wording, invent achievements, or judge your content against a job description — rewording for a specific posting is the separate paid rewrite — and it cannot rescue a file whose text is not extractable. How a parser walks your file, field by field, is on the [ATS CV converter guide](/ats-cv-converter/)."
     },
     {
       "id": "closing",
