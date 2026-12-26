@@ -207,18 +207,18 @@ a.ss-primary { display: inline-flex; align-items: center; justify-content: cente
 
 /* Legal document pages (privacy, terms, cookies, refund) */
 .doc-head { padding-top: 26px; max-width: 76ch; }
-.doc-head h1 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 34px); line-height: 1.18; margin: 0 0 12px; }
+.doc-head h1 { font-family: var(--font-display); font-size: var(--step-4); line-height: 1.18; margin: 0 0 12px; }
 .doc-head .lede { margin-top: 0; }
 .doc-end { margin: 30px 0 0; }
 .doc-end .quiet-action { font-size: 15px; }
 
 /* Pricing */
 .plans-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; margin-top: 18px; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-top: 18px; }
 .plan-card { background: var(--surface-alt); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .plan-card h3 { margin: 0; font-family: var(--font-display); font-size: 17px; }
 .plan-price { margin: 0; font-family: var(--font-display); font-size: 25px; font-weight: 700; }
-.plan-rest { margin: 0; font-size: 14.5px; color: var(--muted); }
+.plan-rest { margin: 0; font-size: 14.5px; color: var(--muted); max-width: 70ch; }
 .plan-cta { margin-top: auto; }
 .plan-note { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
 .page-end-cta { margin: 30px 0 0; }
