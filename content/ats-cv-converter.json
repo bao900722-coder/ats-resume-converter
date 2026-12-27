@@ -2,148 +2,127 @@
   "title": "ATS CV Converter – Convert Your CV to ATS Format",
   "description": "Convert a CV to an ATS-friendly format in your browser: single column, standard headings, clean DOCX download. Runs on your device, no upload, no sign-up.",
   "h1": "ATS CV converter",
-  "heroText": "Drop in the CV you already have. The converter reads it right on your own device, rebuilds it as a single-column, machine-readable ATS file, and hands you a clean DOCX — the tool stays within reach above, and the common questions are answered below.",
+  "heroText": "Drop in your CV: this ATS CV converter rebuilds it as a single-column, machine-readable file and hands you a clean DOCX, all on your own device.",
   "ctas": [],
   "sections": [
     {
       "id": "cv-vs-resume",
-      "title": "CV vs resume",
-      "body": "CV is the name used in Britain, Europe and academia for the document Americans call a resume. A CV is sometimes longer — academic ones can run to many pages of publications, teaching and conferences. None of that changes how an applicant tracking system reads it: the software parses a CV and a resume the same way, line by line, top to bottom. So an ATS-compatible CV needs exactly what an ATS-compatible resume needs: one column, standard headings, and no text trapped in graphics or tables."
+      "title": "CV vs resume: what's different, and when to use each",
+      "body": "A CV is the document of record in Britain, Europe and academia; a resume is its shorter American counterpart, usually one to two pages and tuned to one job posting ([Wikipedia sums up the regional split](https://en.wikipedia.org/wiki/Curriculum_vitae)). Use a CV where one is asked for (academic posts, research roles, most applications outside the US) and a resume where a US employer says resume. Whichever document you send, an applicant tracking system reads it the same way: text only, top to bottom, one column. So to convert a CV to ATS format is the same job as formatting a resume for one: real text, standard headings, nothing trapped in tables or graphics. The [ATS CV converter](#tool) above handles both: it simply labels its download as a CV."
     },
     {
-      "id": "what-ats-reads",
-      "title": "What an ATS actually reads",
-      "body": "An applicant tracking system is database software: it extracts the text of your CV, splits it into fields such as employer, title and dates, and ranks you against keywords before a recruiter opens anything. The software does not see design — every visual cue you used is invisible to it.",
+      "id": "academic-cv-ats",
+      "title": "Academic CVs through an ATS: how to order publications, conferences and referees",
+      "body": "An academic CV can run ten pages or more, and length is not the problem: a parser reads a long document as happily as a short one. What costs you points is ordering and headings. Harvard's career guide puts it plainly: [consistent sections and reverse-chronological entries](https://careerservices.fas.harvard.edu/resources/cvs-and-cover-letters/) are what both parsers and hiring committees expect. Order the standard sections first (education, experience, skills), then the academic sections, each under its own plain heading. Run each rule below against your draft before you convert.",
       "items": [
         {
-          "title": "The text layer",
-          "body": "A parser reads the text layer of the file, in order. It cannot see layout, fonts or colours — only the sequence of characters in the file."
+          "title": "Publications: one per line, year at the end",
+          "body": "Group everything under a single Publications heading, one entry per line, peer-reviewed first. A parser dates an entry by the year in its line, so never bury the year in a note field."
         },
         {
-          "title": "The headings it expects",
-          "body": "Fields are split under headings such as Experience, Education and Skills. Headings drawn as images, or unrecognised names, leave the parser no anchor to split on."
+          "title": "Conferences and talks: a heading of their own",
+          "body": "One talk per line with the year. Leave abstracts out of the CV; they read as noise and push the referee section further down the parsed view."
         },
         {
-          "title": "The keywords",
-          "body": "The extracted fields are matched against the job posting's keywords. Text trapped in tables, columns or graphics can be dropped entirely, so those words never match."
+          "title": "Grants and funding: role, funder, period",
+          "body": "Under a Grants heading, one line per award: your role, the funder, the dates. Amounts are optional; layout is not: plain lines, no columns."
         },
         {
-          "title": "The parsed view",
-          "body": "What the recruiter sees is the parsed view, not your original document: whatever the parser dropped or scrambled is simply missing from your application."
+          "title": "Referees: a References section at the end",
+          "body": "Name, title, institution and email each on their own line, under a heading called References. Referee details inside a two-column table are the single most common thing an academic CV loses to a parser."
+        },
+        {
+          "title": "Teaching and service: standard names",
+          "body": "Use Teaching, Service, Awards, not My teaching journey. A heading the parser does not recognise becomes an unlabeled blob in the parsed view."
         }
       ]
     },
     {
-      "id": "drop-your-cv-here",
-      "title": "Drop your CV here",
-      "body": "The converter below is the [same engine as our resume tool](/), preset for CV files. It reads PDF and DOCX entirely in your browser: nothing is uploaded and no account is needed. If you would rather look before using your own file, a real, editable example CV is already loaded — run it through and see exactly what you would get.",
-      "items": [
-        {
-          "title": "One honest limit",
-          "body": "If your CV is a scanned image — a photo or a flat picture saved as a PDF — there is no text in the file for the tool to read locally. You will see a clear message saying so, and the way forward is to edit your content by hand in the preview instead."
-        }
-      ]
+      "id": "european-cv",
+      "title": "European and international CV formats: what parsers do with them",
+      "body": "Europe's most common template, [Europass](https://europa.eu/europass/en/create-europass-cv), ships as a two-column layout with a skills grid and a photo: precisely the shapes parsers mishandle. When you convert a CV to ATS format from a Europass file, the side column merges into the reading order, so check that its skills really landed under Skills instead of interleaving with your experience lines. Drop the photo while you are at it: parsing software cannot read it, and many employers are barred from considering it anyway. Watch continental date styles too (03.05.2024): write dates the way the job posting writes them, and keep personal details such as nationality as plain lines at the top.",
+      "figure": {
+        "src": "/images/column-collapse.png",
+        "alt": "Diagram: a two-column CV layout collapsing into one single-column reading order for an ATS parser",
+        "caption": "What the parser sees when a two-column CV is flattened: the side column interleaves into the main text unless the layout is rebuilt as one true column."
+      }
     },
     {
-      "id": "your-ats-version",
-      "title": "Your ATS version",
-      "body": "Once your CV is read, the ATS version appears in an editable preview. Change anything you like — a heading, a date, a missing section — and the download picks up your edits. The output is a clean DOCX that opens in Word, Google Docs and LibreOffice."
-    },
-    {
-      "id": "how-cv-conversion-works",
-      "title": "How the CV conversion works",
-      "body": "Four steps, all of them on your device.",
-      "items": [
-        {
-          "title": "1. The file is read in your browser",
-          "body": "Your PDF or DOCX is opened locally. The text never leaves your device."
-        },
-        {
-          "title": "2. The structure is recognized",
-          "body": "The converter finds your name and contact details, your section headings, and the entries under each one."
-        },
-        {
-          "title": "3. It is rebuilt in one column",
-          "body": "Everything is re-laid as a single column under standard headings, in the order a parser expects."
-        },
-        {
-          "title": "4. You download the DOCX",
-          "body": "One click and the finished ATS CV is on your computer, ready to attach to applications."
-        }
-      ]
-    },
-    {
-      "id": "what-changes",
-      "title": "What changes in your CV",
-      "body": "Only the formatting. Your wording, your sections and their order are left alone — the converter does not rewrite your content, score it, or suggest keywords. Specifically:",
-      "items": [
-        {
-          "title": "Columns become one column",
-          "body": "Side-by-side layouts are merged into a single top-to-bottom flow."
-        },
-        {
-          "title": "Tables are flattened",
-          "body": "Table cells become plain lines, so nothing reads out of order or gets skipped."
-        },
-        {
-          "title": "Graphics, icons and photos go",
-          "body": "Decorative images are removed — parsers cannot read them and they only get in the way."
-        },
-        {
-          "title": "Image headings become text headings",
-          "body": "Headings drawn as graphics are replaced with real text under standard names a system recognizes."
-        },
-        {
-          "title": "Creative fonts become one plain font",
-          "body": "Creative fonts and tight spacing map to wrong or missing glyphs, so the converted file uses one plain, widely supported font."
-        },
-        {
-          "title": "Headers and footers move into the main body",
-          "body": "Repeated header and footer information is read in the wrong place or skipped, so everything is moved into the main body text."
-        },
-        {
-          "title": "Skill charts become a simple list",
-          "body": "Skills laid out in multi-column charts get lost between the columns; they come back as one simple list."
-        }
-      ]
+      "id": "upload-or-paste",
+      "title": "Upload or paste your CV",
+      "body": "This ATS CV converter is the same engine as our [resume tool](/), preset for CV files. Drop a PDF or DOCX straight onto the box, or paste your CV's text instead: the file is opened in your own browser, nothing is uploaded, and no account is needed. An editable example CV is already in the paste box, so you can run a real conversion before touching your own file."
     },
     {
       "id": "before-and-after",
       "title": "CV example: before and after",
-      "body": "A typical case, run through the converter on this page: an academic-style CV with a narrow sidebar for contact details and skills beside a wide column for experience, plus section headings set as decorative images. Parsers trip over exactly this kind of file. The sample is live in [the tool](#tool) above, fully editable and reusable — change anything in it or convert your own CV over it.",
+      "body": "A typical case, run through the ATS CV converter on this page: an academic-style CV with a narrow sidebar for contact details and skills beside a wide column for experience, plus section headings set as decorative images. Parsers trip over exactly this kind of file. The sample is live in [the tool](#tool) above, fully editable and reusable: change anything in it or convert your own CV over it and compare the result line by line.",
       "items": [
         {
           "title": "Before",
           "body": "Two columns: contact details and skills in a sidebar, experience in the main column. Headings rendered as images. A parser reads across both columns at once, mixing the lines and dropping the image headings entirely."
         },
         {
-          "title": "After",
-          "body": "One column: a contact header at the top, real text headings under standard names, and every section — experience, education, skills, publications — in a single readable flow a parser can walk top to bottom."
+          "title": "After: an ATS-friendly CV",
+          "body": "One column: a contact header at the top, real text headings under standard names, and every section (experience, education, skills, publications) in a single readable flow a parser can walk top to bottom."
         }
       ]
     },
     {
-      "id": "use-the-converter",
-      "title": "Convert your CV now",
-      "body": "The sample above shows the whole job. Scroll back to [the tool](#tool), drop in your own CV, and download the DOCX — the converter is right here on this page, and it is free."
+      "id": "checklist",
+      "title": "Checklist: check your CV layout after conversion",
+      "body": "Before you attach the DOCX anywhere, run this list. Each check takes seconds, and each one maps to something parsers demonstrably do. Work through it in the [ATS CV converter](#tool) preview above; the download picks up every edit you make there, and the DOCX you leave with is an ATS friendly CV.",
+      "items": [
+        {
+          "title": "Contact details parse as their own lines",
+          "body": "Name, phone, email and city sit on separate lines at the very top, not in a sidebar the merge may have scattered."
+        },
+        {
+          "title": "Headings are standard names",
+          "body": "Experience, Education, Skills, Publications, References. If you convert a CV to ATS format and a heading came through renamed or split, retype it in the preview."
+        },
+        {
+          "title": "Dates follow one style",
+          "body": "One date format end to end, for example 2021 – 2024, with month and year on anything shorter than a year."
+        },
+        {
+          "title": "One column from top to bottom",
+          "body": "Read the preview straight through: any line that starts mid-sentence is sidebar text that merged in the wrong place, the classic failure when flattening a two-column CV."
+        },
+        {
+          "title": "Publications and conferences are one per line",
+          "body": "Each entry carries its own year at the end of the line, the way parsers date them."
+        },
+        {
+          "title": "References are plain lines, not a table",
+          "body": "Under a heading called References, one referee per block of lines."
+        },
+        {
+          "title": "The DOCX opens clean",
+          "body": "Open it in Word or Google Docs before sending: one font, one column, no leftover graphics. That is the whole of an ATS-friendly CV: the content was always there, and the layout just stopped hiding it."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "What is an ATS CV format?",
-      "answer": "A CV laid out so an applicant tracking system can parse it without errors: a single column, standard section headings, and no text inside tables, graphics or images. The conversion above produces exactly that."
+      "answer": "A CV laid out so an applicant tracking system can parse it without errors: a single column, standard section headings, and no text inside tables, graphics or images. The conversion above produces exactly that; it is the practical meaning of convert CV to ATS format."
     },
     {
       "question": "Does the converter work for academic CVs?",
-      "answer": "Yes. Academic CVs are usually longer and often use two-column or image-heavy layouts, which is precisely what the converter rebuilds — your sections, publications and teaching history all stay, just re-laid in one column."
+      "answer": "Yes. Academic CVs are usually longer and often use two-column or image-heavy layouts, which is precisely what the converter rebuilds: your sections, publications and teaching history all stay, just re-laid in one column."
     },
     {
       "question": "Does my CV leave my device?",
       "answer": "No. The file is opened and read in your own browser and nothing is uploaded anywhere, and you do not need an account to convert or download."
     },
     {
+      "question": "Should I keep my Europass CV as Europass?",
+      "answer": "If the posting asks for Europass explicitly, send Europass. Otherwise a plain single-column document parses better, and this ATS CV converter gives you that layout from the same file."
+    },
+    {
       "question": "What if my CV is a scanned PDF?",
-      "answer": "A scanned, image-only PDF has no readable text, so the tool cannot parse it locally — you will see a clear message instead. Edit your content by hand in the preview and download from there."
+      "answer": "A scanned, image-only PDF has no readable text, so the tool cannot parse it locally; you will see a clear message instead. Paste the text into the box and convert that, or rebuild the file in the app that made it."
     }
   ]
 }

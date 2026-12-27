@@ -1,1 +1,28 @@
-{}
+{
+  "/images/column-collapse.png": {
+    "width": 1200,
+    "height": 640,
+    "variants": [
+      {
+        "src": "/images/derived/column-collapse.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/column-collapse.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/column-collapse.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/column-collapse.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}

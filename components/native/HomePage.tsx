@@ -67,12 +67,15 @@ export default function HomePage({ route, content, config }: PageProps) {
   const sections = content.sections ?? [];
   const toolSection = sections.find((s: any) => s.id === "tool");
   const closing = sections.find((s: any) => s.id === "closing");
+  const byId = (id: string) => sections.find((s: any) => s.id === id);
+  // The content stores point bodies as `body`; Points renders `text`.
+  const pointItems = (list: any[]) => list.map((i: any) => ({ title: i.title, text: i.body ?? i.text }));
   const primaryCta = content.ctas?.[0] ?? { label: "Convert your resume", href: "#tool" };
   const secondaryCta = content.ctas?.[1];
 
   const renderSection = (s: any): React.ReactElement => {
     const body = <div className="prose">{inline(s.body)}</div>;
-    const items = s.items?.length ? <Points items={s.items} /> : null;
+    const items = s.items?.length ? <Points items={pointItems(s.items)} /> : null;
     switch (s.id) {
       case "how-it-works":
         return (
@@ -97,6 +100,39 @@ export default function HomePage({ route, content, config }: PageProps) {
             {items}
           </Section>
         );
+      // "Still filtered out?": the prose, then the five checks stored as
+      // their own section beside it.
+      case "still-filtered": {
+        const checks = byId("still-filtered-items");
+        return (
+          <Section key={s.id} id={s.id} title={s.title}>
+            {body}
+            {checks?.items?.length ? <Points items={pointItems(checks.items)} /> : null}
+          </Section>
+        );
+      }
+      // "Where parsers break": the prose, then the table stored beside it.
+      case "parser-breaks": {
+        const breaks = byId("parser-breaks-table");
+        return (
+          <Section key={s.id} id={s.id} title={s.title}>
+            {body}
+            <ChangeTable table={breaks?.table} />
+          </Section>
+        );
+      }
+      // "Paste plain text": the example loads into the tool's paste box,
+      // fully editable there.
+      case "paste-plain-text":
+        return (
+          <Section key={s.id} id={s.id} title={s.title}>
+            {body}
+            <p className="sample-row">
+              <span className="sample-badge">{t.sampleBadge}</span>
+              <SampleTry label="Load the sample text into the paste box" sample={SAMPLE_INPUT} event={SAMPLE_EVENT} />
+            </p>
+          </Section>
+        );
       default:
         return (
           <Section key={s.id} id={s.id} title={s.title}>
@@ -119,7 +155,11 @@ export default function HomePage({ route, content, config }: PageProps) {
         <div className="wrap">
           <p className="lede">{inline(content.heroText)}</p>
         </div>
-        {sections.map((s: any) => (s.id === "tool" || s.id === "closing" ? null : renderSection(s)))}
+        {sections.map((s: any) =>
+          s.id === "tool" || s.id === "closing" || s.id === "still-filtered-items" || s.id === "parser-breaks-table"
+            ? null
+            : renderSection(s)
+        )}
         {content.faq?.length ? (
           <Section id="faq" title={t.faqTitle}>
             <Faq items={content.faq.map((entry: any) => ({ question: entry.question, answer: inline(entry.answer) }))} />

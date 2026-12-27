@@ -16,33 +16,29 @@ export default function AtsCvConverterPage({ route, content, config }: PageProps
   const renderSection = (s: any): React.ReactElement => {
     const body = <div className="prose">{inline(s.body)}</div>;
     const items = s.items ?? [];
+    // The content stores point bodies as `body`; Points renders `text`.
+    const pointItems = (list: any[]) => list.map((i: any) => ({ title: i.title, text: i.body ?? i.text }));
     switch (s.id) {
-      // One item would leave a lone column of prose: the point sits beside it.
-      case "drop-your-cv-here":
-        return (
-          <Section key={s.id} id={s.id} title={s.title} aside={<Points items={items} />}>
-            {body}
-          </Section>
-        );
-      case "how-cv-conversion-works":
+      // The academic rules: one rule per point under the prose.
+      case "academic-cv-ats":
         return (
           <Section key={s.id} id={s.id} title={s.title}>
             {body}
-            <ol className="steps">
-              {items.map((item: any, index: number) => (
-                <li key={index}>
-                  <h3>{item.title}</h3>
-                  <p>{inline(item.body)}</p>
-                </li>
-              ))}
-            </ol>
+            <Points items={pointItems(items)} />
           </Section>
         );
-      case "what-changes":
+      // European formats carry the column-collapse diagram: the parser's
+      // reading order, drawn in code, beside what the section explains.
+      case "european-cv":
         return (
           <Section key={s.id} id={s.id} title={s.title}>
             {body}
-            <Points items={items} />
+            {s.figure ? (
+              <figure className="figure">
+                <img src={s.figure.src} alt={s.figure.alt} width={1200} height={640} loading="lazy" />
+                <figcaption>{inline(s.figure.caption)}</figcaption>
+              </figure>
+            ) : null}
           </Section>
         );
       // The worked example: before and after side by side, equal width.
@@ -64,7 +60,7 @@ export default function AtsCvConverterPage({ route, content, config }: PageProps
         return (
           <Section key={s.id} id={s.id} title={s.title}>
             {body}
-            {items.length ? <Points items={items} /> : null}
+            {items.length ? <Points items={pointItems(items)} /> : null}
           </Section>
         );
     }
@@ -74,11 +70,11 @@ export default function AtsCvConverterPage({ route, content, config }: PageProps
     <div>
       <SiteHeader route={route} config={config} />
       <main id="main">
-        <div className="ss-hero">
+        <header className="ss-hero">
           <h1>{content.h1}</h1>
           <AtsTool strings={t} preset="cv" />
           <p className="ss-hero-intro">{inline(content.heroText)}</p>
-        </div>
+        </header>
         <div className="wrap">
           {sections.map((s: any) => renderSection(s))}
           {content.faq?.length ? (
@@ -87,7 +83,7 @@ export default function AtsCvConverterPage({ route, content, config }: PageProps
             </Section>
           ) : null}
           <p className="related-links">
-            More on this site: <a href="/">ATS resume converter</a> ·{" "}
+            More on this site: <a href="/">Convert a resume to ATS format</a> ·{" "}
             <a href="/pricing/">Plans and pricing</a>
           </p>
         </div>

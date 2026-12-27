@@ -100,6 +100,114 @@
       }
     },
     {
+      "id": "still-filtered",
+      "title": "Converted and still filtered out? Check these 5 things first",
+      "body": "A clean conversion is necessary but not sufficient: how to make resume ATS friendly also means giving the parser the right words to match. If your file converts without errors and you still hear nothing, run these five checks on the source document, then send it through the ATS resume converter at the top of this page once more and reapply with the corrected file."
+    },
+    {
+      "id": "still-filtered-items",
+      "title": "",
+      "items": [
+        {
+          "title": "1. The posting's exact keyword phrases",
+          "body": "ATS screening matches words, not synonyms. If the posting says project management and your resume says led projects, echo the posting's phrasing verbatim in a skills or experience line."
+        },
+        {
+          "title": "2. Section headings the parser recognises",
+          "body": "Experience, Education and Skills are the signposts it files content under; Creative pursuits is a heading it has to guess at. Rename anything unusual to the standard name."
+        },
+        {
+          "title": "3. A date on every role",
+          "body": "A role with no dates can drop out of the parsed timeline entirely. Give every entry month-and-year to month-and-year, even for short engagements."
+        },
+        {
+          "title": "4. Contact details in the text layer",
+          "body": "Phone and email as plain text at the top of the page. If they sit in a header, footer or image, the parsed profile may have no way to reach you."
+        },
+        {
+          "title": "5. Acronyms spelled out once",
+          "body": "Write both forms on first use, for example search engine optimization (SEO), so the screen matches whichever form the recruiter's query uses."
+        }
+      ]
+    },
+    {
+      "id": "parser-breaks",
+      "title": "Tables, headers and footers, images: where parsers break",
+      "body": "Three formatting habits account for most scrambled parses, and none of them look broken to a person. A table reads cell by cell in file order, so a neat two-column skills table can interleave with the job bullets beside it. Repeating headers and footers are treated as page furniture: many parsers skip them outright, which is why a contact block or credential parked there vanishes from the parsed profile. Images (icons beside headings, a photo, a signature line) carry no text at all, so whatever they meant is simply absent. How to convert resume to ATS format from such a file is what the ATS resume converter does mechanically: strip the furniture, flatten the boxes, keep the text."
+    },
+    {
+      "id": "parser-breaks-table",
+      "title": "",
+      "table": {
+        "caption": "Where parsing breaks, and the converted file's answer",
+        "columns": [
+          "In your original file",
+          "What the parser does",
+          "In the converted file"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Skills or experience set as a table",
+              "Cells are read in file order, mixing columns together",
+              "Plain paragraphs in reading order"
+            ]
+          },
+          {
+            "cells": [
+              "Contact details in a page header or footer",
+              "Repeating furniture, often skipped entirely",
+              "A contact header as ordinary text at the top"
+            ]
+          },
+          {
+            "cells": [
+              "Icons, photos and image-based headings",
+              "No text to read, so the meaning is lost",
+              "Standard headings as real text"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date-heading-mistakes",
+      "title": "Common mistakes in date and heading conventions",
+      "body": "The parse rarely fails all at once; it fails in small conventions that read fine to a person and split a parser's fields. These are the ones we see most often, and each takes a minute to fix in the source before you reconvert.",
+      "items": [
+        {
+          "title": "One date separator, used everywhere",
+          "body": "2021-2024 and 2021 – 2024 both parse; 2021 to 2024 can split into two fields. Pick one separator style and keep it on every line."
+        },
+        {
+          "title": "Month names instead of bare numbers",
+          "body": "05/2021 can read as May 2021 or as day five of an unknown month. Write May 2021, or May 2021 to Mar 2024, so the parser dates the role on the first pass; parsers resolve bare numeric dates with [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601), which puts the month first."
+        },
+        {
+          "title": "Two employers on one line",
+          "body": "A line that reads Freelance Designer (Client A, Client B) merges into one job with two employers. Give each engagement its own line and its own dates."
+        },
+        {
+          "title": "Dates buried mid-line",
+          "body": "Senior Analyst 2019-2023, Strategy Lead 2023-present on a single line becomes one role spanning six years. One role per line, dates at the end."
+        },
+        {
+          "title": "Headings renamed or drawn as images",
+          "body": "My journey and What I bring leave your experience filed under unknown; an image heading is invisible to the parser. Use the standard names as plain text."
+        }
+      ]
+    },
+    {
+      "id": "paste-plain-text",
+      "title": "Example: paste plain text and convert again",
+      "body": "When a file refuses to parse (a scan, a designer PDF, a shape-heavy export), the fallback is to take the text out and paste it. Select all in the source, paste into the ATS resume converter's paste box at the top, and convert resume to ATS format from plain text instead: same content, none of the broken layout. Try the flow on the sample below; it loads straight into the paste box, fully editable, so you can watch a text-only pass behave before pasting your own."
+    },
+    {
+      "id": "reconvert",
+      "title": "Back to the top and reconvert",
+      "body": "Fix the source against the checks above, then [convert resume to ATS format](#tool) again from the ATS resume converter at the top of this page: re-add the file or paste the cleaned text, press Convert to ATS format, and download the fresh DOCX. Each pass takes a few seconds, and nothing ever leaves your device. Working from a CV (the UK, European or academic format)? The [ATS CV converter](/ats-cv-converter/) runs the same on-device conversion for CV files."
+    },
+    {
       "id": "why-single-column",
       "title": "What an ATS actually reads",
       "body": "An applicant tracking system is database software: it extracts the text of your resume, splits it into fields such as employer, title and dates, and ranks you against keywords before a recruiter opens anything. The software does not see design. Every visual cue you used is invisible to it.",
@@ -125,12 +233,12 @@
     {
       "id": "limitations",
       "title": "What this tool does not do",
-      "body": "The converter fixes structure and file format. It does not change your wording, invent achievements, or judge your content against a job description — rewording for a specific posting is the separate paid rewrite — and it cannot rescue a file whose text is not extractable. How a parser walks your file, field by field, is on the [ATS CV converter guide](/ats-cv-converter/)."
+      "body": "The converter fixes structure and file format. It does not change your wording, invent achievements, or judge your content against a job description (rewording for a specific posting is the separate paid rewrite), and it cannot rescue a file whose text is not extractable. How a parser walks your file, field by field, is on the [ATS CV converter guide](/ats-cv-converter/)."
     },
     {
       "id": "closing",
       "title": "Ready when you are",
-      "body": "The converter is at the top of this page, and a conversion takes seconds. Applying with a CV — the UK, European or academic format — rather than a one-page resume? The [ATS CV converter](/ats-cv-converter/) runs the same on-device conversion for CV files."
+      "body": "The ATS resume converter is at the top of this page, and a conversion takes seconds. Applying with a CV (the UK, European or academic format) rather than a one-page resume? The [ATS CV converter](/ats-cv-converter/) runs the same on-device conversion for CV files."
     }
   ],
   "faq": [
