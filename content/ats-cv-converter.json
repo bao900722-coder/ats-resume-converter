@@ -55,7 +55,7 @@
     {
       "id": "before-and-after",
       "title": "CV example: before and after",
-      "body": "A typical case, run through the ATS CV converter on this page: an academic-style CV with a narrow sidebar for contact details and skills beside a wide column for experience, plus section headings set as decorative images. Parsers trip over exactly this kind of file. The sample is live in [the tool](#tool) above, fully editable and reusable: change anything in it or convert your own CV over it and compare the result line by line.",
+      "body": "A typical case, run through the ATS CV converter on this page: an academic-style CV with a narrow sidebar for contact details and skills beside a wide column for experience, plus section headings set as decorative images. Parsers trip over exactly this kind of file. The sample is live in the converter above, fully editable and reusable: [convert it to ATS format](#tool) as it is, change anything in it or convert your own CV over it and compare the result line by line.",
       "items": [
         {
           "title": "Before",

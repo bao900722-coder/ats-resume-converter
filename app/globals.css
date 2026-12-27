@@ -88,7 +88,10 @@
 
 /* Tool panels */
 .ss-tool { gap: 16px; }
-.ss-tool-part { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* The parts group the frame's content (input | result) but are not boxes of
+   their own — the frame is the one surface, so a dropzone or a result never
+   sits in a card inside a card. */
+.ss-tool-part { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .tool-label { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; margin: 0; }
 .ss-drop { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 22px 16px; border: 1.5px dashed var(--line); border-radius: var(--radius-control); background: var(--surface-alt); transition: border-color 0.15s ease-out, background 0.15s ease-out; }
 .ss-drop.drag-over, .ss-drop[data-over] { border-color: var(--accent); background: var(--accent-soft); }

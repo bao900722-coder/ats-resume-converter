@@ -35,6 +35,14 @@
       "body": "Usually within a few days. Urgent deadline questions about a plan are best asked before you buy, not at 11 pm before an application is due."
     }
   ],
+  "closing": {
+    "title": "Or convert a resume while you are here",
+    "line": "While your message is on its way, the converter at the top of the [home page](/) fixes your resume's format in seconds — free, with no sign-up, and your file never leaves your device.",
+    "cta": {
+      "label": "Convert to ATS format",
+      "href": "/"
+    }
+  },
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",

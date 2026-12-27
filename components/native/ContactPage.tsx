@@ -2,7 +2,7 @@
 // directly under the lede; the sections answer what to write and when
 // to expect an answer below it.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Points, inline } from "@/components/Layout";
+import { Section, Points, inline, Closing } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { ContactForm } from "./ContactForm";
 
@@ -43,6 +43,14 @@ export default function ContactPage({ route, content, config }: PageProps) {
           />
           {sections.map(renderSection)}
         </div>
+        {content.closing ? (
+          <Closing
+            id="closing"
+            title={content.closing.title}
+            line={inline(content.closing.line)}
+            action={<a className="ss-primary" href={content.closing.cta.href}>{content.closing.cta.label}</a>}
+          />
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </div>
