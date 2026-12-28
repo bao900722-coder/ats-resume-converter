@@ -1,0 +1,74 @@
+{
+  "title": "Free ATS Resume Template – Single Column, DOCX Download",
+  "description": "The single-column ATS resume template parsers read without errors: section order, headings, bullets and dates done right. Copy the text or download the free DOCX.",
+  "h1": "Free ATS resume template",
+  "heroText": "A template an applicant tracking system cannot misread: one column, standard headings, real text everywhere. Copy the text below or download it as a DOCX, then replace the placeholders with your own history — no sign-up, and nothing leaves your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-makes-it-ats",
+      "title": "What makes this template an ATS resume",
+      "body": "Most resume templates fail before a human ever sees them: the layout carries the information, and a parser that only reads text order loses it. This template is the opposite. It is plain text with one job: every line lands in the reading order exactly where it belongs. Name at the top, contact details on one line under it, then sections in the order a recruiter expects, each under a heading parsers recognize. Downloading the DOCX gives you the same document the [resume converter](/) returns for this text — a Word file with no tables, no columns, no text boxes, just clean paragraphs a parser walks top to bottom."
+    },
+    {
+      "id": "section-order",
+      "title": "The section order to keep",
+      "body": "The template carries five sections, and the order is not decoration — both parsers and recruiters look for them in this sequence: Summary, Experience, Education, Skills, and Certifications. Unless you are an academic (see [CVs and publications](/ats-cv-converter/)), keep every section in this order and spell the heading exactly as the template does, in caps or not, but as one line on its own. Add extra sections (Projects, Languages, Volunteer work) below Certifications under the same rule: one plain heading, content under it. What you should not add: headers and footers with repeated contact details, sidebars, photo placeholders, skill-rating bars, or icon columns — every one of those is text a parser drops or reads at the wrong place. Harvard's career guide makes the same two demands of any resume: [consistent sections and reverse-chronological entries](https://careerservices.fas.harvard.edu/resources/cvs-and-cover-letters/)."
+    },
+    {
+      "id": "placeholders",
+      "title": "How to fill the placeholders in",
+      "body": "Replace each placeholder line with your own, and keep the shape of the line while you do: contact details stay on one line separated by dots, each role stays as one line for title, employer, place and dates, achievements stay as bullet lines starting with an action verb. Fill the Summary last. The bullet lines matter most: parsers and recruiters both score them, so end each with a number or a named outcome — cut refunds 38%, trained 9 hires, shipped the migration with zero downtime. If a line in your current resume cannot carry a number, that is usually the line to rewrite, not to delete."
+    },
+    {
+      "id": "then-check",
+      "title": "After you fill it in: run it through a checker",
+      "body": "A filled template is a strong draft, not a finished resume. Run it through the 12-point [ATS resume checker](/ats-resume-checker/) before you apply: it is the same list a parser's failure modes map to, from heading spelling to date styles to the file format you attach. And when your resume exists somewhere only as a designed PDF or a two-column layout, the [free converter](/) rebuilds it into this same single-column shape in your browser — the template and the tool produce the identical structure, so you can start from whichever side you have.",
+      "items": [
+        {
+          "title": "Text is selectable everywhere",
+          "body": "Open the DOCX and click into any line: every line must take the cursor. Text inside a text box or image fails this check."
+        },
+        {
+          "title": "Headings are the template's own",
+          "body": "Summary, Experience, Education, Skills, Certifications — spelled as written, on their own line. A renamed heading becomes an unlabeled blob to a parser."
+        },
+        {
+          "title": "One column from top to bottom",
+          "body": "Print the page or read the preview: nothing should sit beside anything else. The template has no sidebars and should gain none."
+        },
+        {
+          "title": "Dates carry month and year",
+          "body": "One style end to end — 2021 – Present, 2018 – 2021. Parsers date an entry by the year in its line; keep it at the end of the role line."
+        }
+      ]
+    },
+    {
+      "id": "file-format",
+      "title": "Which file to send: the template as DOCX",
+      "body": "Send the filled template as a .docx unless the posting says otherwise. DOCX is the format parsers open most reliably: the text arrives as paragraphs in order, with nothing to flatten or drop. PDF exports of this same document parse well too when the text stays selectable — export straight from Word or Google Docs, never by scanning or printing to an image. An older .doc file, a Pages file, or a scan has no place in an application portal: save-as .docx first, or [convert the file in your browser](/) and take its DOCX."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this ATS resume template really free?",
+      "answer": "Yes. The text on this page is the template; copying it and downloading the DOCX are both free, with no account. The download is generated in your own browser by the same code that powers the free converter — nothing is uploaded anywhere."
+    },
+    {
+      "question": "Can I change the design of the template?",
+      "answer": "Stay inside narrow limits: you may change font size within one common font, add bold to your name, and adjust spacing. Do not add columns, tables, sidebars, icons or graphics — each one is a feature parsers mishandle, and each one moves the document away from the ATS format this template exists to provide."
+    },
+    {
+      "question": "Should the template include a photo?",
+      "answer": "No for US and most English-language applications: parsers cannot read a photo, many applicant tracking systems strip it, and in markets where photos are barred it can only hurt. In countries where a photo is the local convention, follow the posting — and keep the photo outside the parsing-critical lines, as the very last item."
+    },
+    {
+      "question": "Does the length of the template matter?",
+      "answer": "The skeleton is one page because it is a skeleton. A filled resume runs one page for early-career and two pages for experienced applicants — the parser reads length neutrally. What matters is that every additional page keeps the same single-column structure and standard headings."
+    },
+    {
+      "question": "How is this different from a Canva or Word template?",
+      "answer": "Designed templates start from how the resume looks and hope the text survives; this template starts from what a parser reads and treats the look as a consequence. If you already have a designed resume you like, you do not need to restart: run it through the free converter and you get this same structure back from your own content."
+    }
+  ]
+}

@@ -83,7 +83,9 @@ export default function AtsCvConverterPage({ route, content, config }: PageProps
             </Section>
           ) : null}
           <p className="related-links">
-            More on this site: <a href="/">Convert a resume to ATS format</a> ·{" "}
+            {t.moreOnSite} <a href="/">Convert a resume to ATS format</a> ·{" "}
+            <a href="/ats-resume-template/">Free ATS resume template</a> ·{" "}
+            <a href="/ats-resume-checker/">ATS resume checker</a> ·{" "}
             <a href="/pricing/">Plans and pricing</a>
           </p>
         </div>

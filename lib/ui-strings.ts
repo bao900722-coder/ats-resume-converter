@@ -87,6 +87,16 @@ const primary = {
   pricingNotOnSale: "Not on sale today; pricing opens at launch.",
   legalTryCta: "Convert a resume now: free, no sign-up",
   faqTitle: "Frequently asked questions",
+
+  // — the related-links line under a page's copy —
+  moreOnSite: "More on this site:",
+
+  // — the ATS template download (/ats-resume-template/) —
+  templatePreviewLabel: "The template, as plain text",
+  templateDownload: "Download template DOCX",
+  templateCopy: "Copy the template text",
+  templateCopied: "Copied. Paste it into the converter to make it yours.",
+  templateCopyUnavailable: "This browser blocks copying: select the text above and copy it by hand.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

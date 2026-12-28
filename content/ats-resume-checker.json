@@ -1,0 +1,96 @@
+{
+  "title": "ATS Resume Checker – 12 Checks Before You Apply",
+  "description": "Check your resume the way an ATS parser reads it: 12 concrete checks on text, headings, columns, dates and file type, each with the fix. Free, nothing to install.",
+  "h1": "ATS resume checker: 12 checks before you apply",
+  "heroText": "An applicant tracking system reads your resume as a stream of text, not as a page. This checker walks the 12 failure modes parsers actually have — each check takes seconds, tells you how to verify it, and names the fix when it fails.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How to run the checks",
+      "body": "Open your resume file, then work down the 12 checks in order — they run from the ones that delete whole sections to the ones that cost keywords. Three of them you can do by eye in the document; the rest take one minute with free tools you already have. When a check fails, the fix is one line long and there is a link to the tool that does it for you. Nothing here uploads your file anywhere: the checks are reading you do on your own screen."
+    },
+    {
+      "id": "the-checks",
+      "title": "The 12 checks",
+      "body": "Each check below names what to look at, how a parser fails when it is wrong, and the fix. The first five are the ones that silently delete content; the rest cost you structure and keywords.",
+      "items": [
+        {
+          "title": "1. Every line of text is selectable",
+          "body": "Click into your name, a bullet, a footer. If the cursor will not enter a line, that line is an image or lives in a text box — a parser never sees it. Fix: retype the line as plain text, or rebuild the file in the app that made it."
+        },
+        {
+          "title": "2. Nothing sits in a table or column",
+          "body": "Turn on paragraph marks or try selecting across a row: two-column layouts and tables are where parsers interleave or drop text. Fix: move every cell out to its own full-width line. The [free converter](/) does this automatically and shows you the merged result before you download."
+        },
+        {
+          "title": "3. Headings are standard words",
+          "body": "Experience, Education, Skills — not My Journey or What I Bring. A parser files content under headings it knows; an invented name strands the whole section. Fix: rename to the standard word, on its own line, and keep creative phrasing inside the content below it."
+        },
+        {
+          "title": "4. Contact details are real text on their own lines",
+          "body": "Name, then a line with phone, email, city — plus LinkedIn if you use it. If contact details live in a header, footer or sidebar, the parser may record none of them. Fix: move them to the top three lines of the body, plain text."
+        },
+        {
+          "title": "5. Dates exist and follow one style",
+          "body": "Every role and degree carries a date range — 2021 – Present, 03/2024, one style throughout. Parsers date entries by the year in the line, so a missing or buried year can reorder your whole history. Fix: put the range at the end of each role line."
+        },
+        {
+          "title": "6. Reverse-chronological order within each section",
+          "body": "Newest role first inside Experience, newest degree first inside Education. Recruiter workflows and parsers both assume it. Fix: reorder entries, not sections."
+        },
+        {
+          "title": "7. No headers, footers or page numbers carrying content",
+          "body": "Repeat contact details or text in a header and a parser may drop it or attach it to the wrong page. Page-number lines (Page 1 of 2) become noise lines in the parsed view. Fix: cut anything that is not body text; contact details belong at the top of the body."
+        },
+        {
+          "title": "8. Graphics and icons carry no unique text",
+          "body": "Skill-rating bars, icon rows for contact methods, chart-style language sections: the words inside them do not parse. Fix: replace every graphic with its text — SQL · Native Spanish · Lean Six Sigma."
+        },
+        {
+          "title": "9. Keywords from the posting appear, spelled its way",
+          "body": "Parsers match text: if the posting says project management, Project Management Practitioner may match neither. Fix: mirror the posting's exact words in your skills line and bullets where they are true — never a keyword block the content does not support."
+        },
+        {
+          "title": "10. Fonts, sizes, characters are boring",
+          "body": "Decorative fonts can map a letter to another character when the PDF exports; smart quotes and ligatures survive parsers unevenly. Fix: one common font, one size range, plain punctuation — then re-export."
+        },
+        {
+          "title": "11. The file is a DOCX or a selectable-text PDF",
+          "body": "Scans, image-only PDFs, .doc from 2003 and Pages files fail or parse garbage. Fix: save-as or export .docx, or run the file through the [converter](/) which tells you when a PDF has no text layer instead of failing silently."
+        },
+        {
+          "title": "12. The plain-text view tells the same story",
+          "body": "The final check: copy the whole resume and paste it into a plain-text editor. What you see is close to what the parser receives — sections in order, no interleaved lines, no missing headings. Fix whatever reads wrong there, because that is the version the ATS acts on."
+        }
+      ]
+    },
+    {
+      "id": "after-the-checks",
+      "title": "After the checks: fix and re-verify",
+      "body": "Five of the twelve checks — columns, headings, text boxes, headers and footers, and graphics — are layout work, and layout is exactly what the [free ATS resume converter](/) rebuilds: it extracts the reading order, strips the two-column and table shapes, and hands you a single-column DOCX in your browser. If your resume fails check 12 after fixing, compare it with the [ATS template](/ats-resume-template/)'s structure; the difference is almost always one renamed heading or one missing date."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is an ATS resume checker?",
+      "answer": "A way to test a resume against the failure modes of applicant tracking systems before you apply. Software checkers score a resume against a posting; this checklist does the part they cannot: it walks the twelve concrete parsing failures — image text, tables, renamed headings, buried dates — and shows how to verify each one on your own screen in seconds."
+    },
+    {
+      "question": "How do I know if my resume is ATS-friendly?",
+      "answer": "Run the 12 checks above. A resume that passes them — selectable text, one column, standard headings, real dates, a DOCX or text-layer PDF — is ATS-friendly in the only sense that can be verified: a parser reading it top to bottom receives every section in order."
+    },
+    {
+      "question": "Do ATS checkers see the resume the same way recruiters do?",
+      "answer": "No, and the difference is the point. A recruiter sees a designed page; the parser behind the form sees the text stream this checklist reconstructs with a plain-text paste. Optimize the stream first: a resume that parses cleanly still looks fine to a human, while a beautiful page that parses badly never reaches the recruiter at all."
+    },
+    {
+      "question": "Will an ATS reject my resume automatically?",
+      "answer": "Usually not on style. What happens instead is quieter and worse: sections land under the wrong heading, dates go missing so the history reads out of order, and keywords in graphics never enter the searchable record. The checks above are about not losing information — which is what actually costs interviews."
+    },
+    {
+      "question": "Is this checker free?",
+      "answer": "Yes, and there is nothing to install or sign into. The checks are reading you do on your own screen, and the fixes route to the site's free in-browser converter where layout work is needed."
+    }
+  ]
+}

@@ -52,7 +52,8 @@
               "AI rewrites",
               "None",
               "20 a month",
-              "20 a month"
+              "20 a month",
+              "12 over 3 days"
             ],
             "status": "working",
             "recordKey": "plan-rewrites",
@@ -62,6 +63,7 @@
             "cells": [
               "Browser conversion",
               "No stated cap",
+              "Included",
               "Included",
               "Included"
             ],
@@ -74,7 +76,8 @@
               "Price",
               "$0",
               "$9 a month",
-              "$84 a year"
+              "$84 a year",
+              "$7 once"
             ],
             "status": "working",
             "recordKey": "plan-price",
@@ -84,6 +87,7 @@
             "cells": [
               "Your file",
               "Never uploaded",
+              "Input sent to our server for the rewrite",
               "Input sent to our server for the rewrite",
               "Input sent to our server for the rewrite"
             ],
@@ -96,7 +100,8 @@
               "Renews",
               "No",
               "Monthly until cancelled",
-              "Yearly until cancelled"
+              "Yearly until cancelled",
+              "No"
             ],
             "status": "working",
             "recordKey": "plan-renew",

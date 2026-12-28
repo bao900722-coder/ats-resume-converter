@@ -1,0 +1,48 @@
+// The ATS resume checker page: the twelve checks as a numbered point set —
+// each check names what to look at, the parser failure and the fix — with the
+// page's copy, FAQ and links to the tools that do the layout fixes. No
+// interactive tool of its own: the checks are reading the visitor does on
+// their own file, and the converter on the home page does the fixing.
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { inline, Section, Points, Faq } from "@/components/Layout";
+
+type PageProps = { route: { path: string }; content: any; config: any };
+
+export default function AtsResumeCheckerPage({ route, content, config }: PageProps) {
+  const t = uiStringsFor("en");
+  const sections = content.sections ?? [];
+  const pointItems = (list: any[]) => list.map((i: any) => ({ title: i.title, text: i.body ?? i.text }));
+
+  return (
+    <div>
+      <SiteHeader route={route} config={config} />
+      <main id="main">
+        <div className="wrap">
+          <div className="doc-head">
+            <h1>{content.h1}</h1>
+            <p className="lede">{inline(content.heroText)}</p>
+          </div>
+          {sections.map((s: any) => (
+            <Section key={s.id} id={s.id} title={s.title}>
+              <div className="prose">{inline(s.body)}</div>
+              {s.items?.length ? <Points ordered items={pointItems(s.items)} /> : null}
+            </Section>
+          ))}
+          {content.faq?.length ? (
+            <Section id="faq" title={t.faqTitle}>
+              <Faq items={content.faq.map((entry: any) => ({ question: entry.question, answer: inline(entry.answer) }))} />
+            </Section>
+          ) : null}
+          <p className="related-links">
+            {t.moreOnSite} <a href="/">ATS resume converter</a> ·{" "}
+            <a href="/ats-resume-template/">Free ATS resume template</a> ·{" "}
+            <a href="/ats-cv-converter/">ATS CV converter</a> ·{" "}
+            <a href="/pricing/">Plans and pricing</a>
+          </p>
+        </div>
+      </main>
+      <SiteFooter config={config} />
+    </div>
+  );
+}

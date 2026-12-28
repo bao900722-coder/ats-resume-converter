@@ -165,6 +165,12 @@ export default function HomePage({ route, content, config }: PageProps) {
             <Faq items={content.faq.map((entry: any) => ({ question: entry.question, answer: inline(entry.answer) }))} />
           </Section>
         ) : null}
+        <p className="related-links">
+          {t.moreOnSite} <a href="/ats-resume-template/">Free ATS resume template</a> ·{" "}
+          <a href="/ats-resume-checker/">ATS resume checker</a> ·{" "}
+          <a href="/ats-cv-converter/">ATS CV converter</a> ·{" "}
+          <a href="/pricing/">Plans and pricing</a>
+        </p>
         {closing ? (
           <Closing
             id="closing"

@@ -205,6 +205,24 @@ a.ss-primary { display: inline-flex; align-items: center; justify-content: cente
 .contact-status { margin: 0; font-size: 14.5px; color: var(--secondary-ink); }
 .contact-status.is-error { color: var(--accent-ink); }
 
+/* Elements that sit directly under the bare .wrap (doc pages): the kit grid
+   lays section content on a centered min(1200px, 100% - 2*gutter) track
+   (--ss-feature capped), so its start point drifts inward on wide screens.
+   These sat flush with the viewport edge, then sat at a fixed gutter — both
+   misaligned with the sections on wide windows. Mirror the kit track
+   (.ss-container's formula) and keep content left-aligned inside it. */
+.wrap > .doc-head,
+.wrap > .contact-form,
+.wrap > .page-end-cta {
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  margin-inline: auto;
+}
+.wrap > .doc-head,
+.wrap > .contact-form { max-width: none; }
+.contact-form > .ss-field,
+.contact-form > label,
+.contact-form > textarea { max-width: 560px; }
+
 /* Legal document pages (privacy, terms, cookies, refund) */
 .doc-head { padding-top: 26px; max-width: 76ch; }
 .doc-head h1 { font-family: var(--font-display); font-size: var(--step-4); line-height: 1.18; margin: 0 0 12px; }

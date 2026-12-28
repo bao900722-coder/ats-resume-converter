@@ -2,7 +2,7 @@
   "title": "ATS Resume Converter – Convert Your Resume to ATS Format Free",
   "description": "Convert your resume to a clean single-column ATS format in your browser. Upload PDF or DOCX, preview and download free — no sign-up, your file never leaves your device.",
   "brandName": "Ats Resume Converter",
-  "domain": "ats-resume-converter.shipsite-preview.dev",
+  "domain": "atsresumeconverter.online",
   "language": "en",
   "locales": [],
   "routes": [
@@ -221,6 +221,30 @@
       "navLabel": "ATS CV converter",
       "lastModified": "2026-12-26",
       "canonical": "/ats-cv-converter/"
+    },
+    {
+      "path": "/ats-resume-template/",
+      "contentKey": "ats-resume-template",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "title": "Free ATS Resume Template – Single Column, With DOCX Download",
+      "description": "The single-column ATS resume template parsers read without errors: section order, headings, bullets and dates done right. Copy the text or download the free DOCX.",
+      "index": true,
+      "navLabel": "ATS resume template",
+      "lastModified": "2026-12-28",
+      "canonical": "/ats-resume-template/"
+    },
+    {
+      "path": "/ats-resume-checker/",
+      "contentKey": "ats-resume-checker",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "title": "ATS Resume Checker – 12 Checks Before You Apply",
+      "description": "Check your resume the way an ATS parser reads it: 12 concrete checks on text, headings, columns, dates and file type, each with the fix. Free, nothing to install.",
+      "index": true,
+      "navLabel": "ATS resume checker",
+      "lastModified": "2026-12-28",
+      "canonical": "/ats-resume-checker/"
     }
   ],
   "nav": [
@@ -766,7 +790,7 @@
             "resume": {
               "name": "sample-resume.txt",
               "mimeType": "text/plain",
-              "base64": "akFuRSBET0UKamFuZS5kb2VAZXhhbXBsZS5jb20KRVhQRVJJRU5DRSAKQmFyaXN0aXN0YSAyMDIxLTIwMjQKREVHUkVFUwpCLkEuIFVWTQpTS0lMTFMgIApFRXNwcmVzc28gUE9T"
+              "base64": "SkFORSBET0UKamFuZS5kb2VAZXhhbXBsZS5jb20KRVhQRVJJRU5DRSAKQmFyaXN0YSAyMDIxLTIwMjQKREVHUkVFUwpCLkEuIFVWTQpTS0lMTFMgIApFc3ByZXNzbyBQT1M="
             }
           }
         },
@@ -1090,6 +1114,14 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "ATS resume template",
+          "href": "/ats-resume-template/"
+        },
+        {
+          "label": "ATS resume checker",
+          "href": "/ats-resume-checker/"
         },
         {
           "label": "Contact",
