@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy – Ats Resume Converter",
-  "description": "How Ats Resume Converter handles your resume: free conversion runs in your browser, cloud rewrites upload your input, payments go through Stripe.",
+  "description": "How Ats Resume Converter handles browser conversion, Google sign-in, cloud rewrites and Waffo payments.",
   "h1": "Privacy Policy",
   "heroText": "This policy covers the free conversion and the paid AI rewrite, because they handle your file differently.",
   "ctas": [],
@@ -13,17 +13,17 @@
     {
       "id": "ai-rewrites",
       "title": "AI rewrites",
-      "body": "A paid rewrite sends your resume text and the job posting to our server, where the rewrite is generated, and sends the result back. We keep the input only as long as needed to produce and deliver your result."
+      "body": "When you submit a cloud rewrite, we send the text to DeepSeek to generate the result. The application does not store the submitted text or the result in its database. We store usage counts for your allowance."
     },
     {
       "id": "payments",
       "title": "Payments",
-      "body": "Payments are handled by Stripe. Card details go to Stripe, not to us. We see your email, the plan, and the payment status."
+      "body": "Waffo handles checkout and card details. We receive order identifiers, plan and payment status to manage access."
     },
     {
       "id": "sharing",
       "title": "Sharing and disclosure",
-      "body": "We share data with service providers who run parts of the site (hosting, the AI provider behind rewrites, Stripe for payments). We disclose data when the law requires it, and in the event of a business transfer to the acquiring party."
+      "body": "We use service providers for hosting, Google sign-in, DeepSeek rewrites and Waffo payments. We may disclose data when required by law."
     },
     {
       "id": "your-choices",
@@ -32,8 +32,8 @@
     },
     {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Account data and files",
+      "body": "Google sign-in provides your account identifier, email and profile details. We store session and order records to operate the account. Free conversion stays on your device."
     }
   ],
   "schema": {

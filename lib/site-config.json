@@ -105,7 +105,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Ats Resume Converter",
-      "description": "How Ats Resume Converter handles your resume: free conversion runs in your browser, cloud rewrites upload your input, payments go through Stripe.",
+      "description": "How Ats Resume Converter handles your resume: free conversion runs in your browser, cloud rewrites upload your input, payments are processed by Waffo.",
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy Policy",
@@ -1151,7 +1151,7 @@
       ]
     }
   ],
-  "footerNote": "Free conversion runs in your browser and your file is never uploaded; Pro rewrites are processed in the cloud and deleted within 7 days. Ats Resume Converter is an independent tool, not affiliated with any ATS or job-board vendor.",
+  "footerNote": "Free conversion runs in your browser and your file is never uploaded; Pro rewrites send your text to the cloud for processing. Ats Resume Converter is an independent tool, not affiliated with any ATS or job-board vendor.",
   "attribution": false,
   "contactEmail": "hello@atsresumeconverter.online",
   "freeFirstLaunch": {

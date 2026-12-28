@@ -24,7 +24,7 @@
 // IndexNow key file. The free conversion is entirely in-browser and never
 // touches any of these. Unknown /api/ paths answer JSON 404 — never the HTML
 // 404 page, which is for pages.
-import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleAccount } from "./backend/account.mjs";
 import { handleRewrite } from "./backend/rewrite.mjs";
 import { handlePay } from "./backend/pay.mjs";
 import { handleContact } from "./backend/contact.mjs";
@@ -59,13 +59,7 @@ async function handleApi(request, env, ctx) {
       return await handleEvents(request, env, ctx);
     }
     if (pathname.startsWith("/api/auth/")) {
-      const handled = await handleShipsiteAuth(request, env, { ctx });
-      if (handled) return handled;
-      // The sign-in bridge is not bound (free-first launch: no sign-in is
-      // offered on the site), so the kit answers nothing. Answer the config
-      // probe and every other auth path as JSON here, never HTML.
-      if (pathname === "/api/auth/config") return apiJson({ enabled: false, provider: "google", client_id_present: false });
-      return apiJson({ error: "not_found" }, 404);
+      return await handleAccount(request, env);
     }
     return apiJson({ error: "not_found" }, 404);
   } catch (error) {

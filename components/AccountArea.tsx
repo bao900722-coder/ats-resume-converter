@@ -32,7 +32,8 @@ export type Account =
 
 const HINT_COOKIE = "shipsite_session_hint";
 
-let current: Account = { status: "loading" };
+const loadingAccount: Account = { status: "loading" };
+let current: Account = loadingAccount;
 let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
@@ -110,7 +111,7 @@ export function useAccount(): Account {
   const account = useSyncExternalStore(
     (listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
     () => current,
-    () => ({ status: "loading" }) as Account,
+    () => loadingAccount,
   );
   useEffect(() => {
     if (current.status === "loading") void refreshAccount();
@@ -324,7 +325,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
       {subscription
-        ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
+        ? <form action={portalHref} method="post"><button type="submit" data-shipsite-billing-portal="true" style={look.item}>{words.manage}</button></form>
         : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>

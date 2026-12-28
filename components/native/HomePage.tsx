@@ -4,6 +4,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { AtsTool, SAMPLE_EVENT } from "@/components/native/AtsTool";
 import { SampleTry } from "@/components/native/SampleTry";
+import { CloudRewrite } from "@/components/CloudRewrite";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { inline, Section, Points, Faq, Closing } from "@/components/Layout";
 import { SAMPLE_INPUT, sampleResult } from "@/lib/ats/sample";
@@ -152,6 +153,7 @@ export default function HomePage({ route, content, config }: PageProps) {
           <AtsTool strings={t} />
           {toolSection ? <p className="ss-hero-intro">{inline(toolSection.body)}</p> : null}
         </div>
+        <CloudRewrite />
         <div className="wrap">
           <p className="lede">{inline(content.heroText)}</p>
         </div>

@@ -8,12 +8,12 @@
     {
       "id": "service",
       "title": "What the service does",
-      "body": "Ats Resume Converter converts resume files into a format applicant tracking systems can parse, free, in your browser. Paid plans add AI rewrites tailored to a job posting."
+      "body": "Ats Resume Converter converts resume files into a format applicant tracking systems can parse, free, in your browser. Paid plans add AI rewrites of the resume text you submit."
     },
     {
       "id": "billing",
       "title": "Plans and billing",
-      "body": "Pro is $9 a month or $84 a year for 20 AI rewrites a month. The 72-Hour Pass is $7 once for 12 rewrites over 3 days. Subscriptions renew until cancelled and cancel anytime from your account."
+      "body": "Pro is $9 a month ($4.50 for the first month for eligible new customers) or $84 a year for 20 AI rewrites a month. The 72-Hour Pass is $7 once for 12 rewrites over 3 days. Subscriptions renew until cancelled and cancel anytime from your account."
     },
     {
       "id": "acceptable-use",

@@ -6,6 +6,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Section, Faq, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { PaidPlanAction, SalesNote } from "@/components/PaidPlanAction";
 
 type PageProps = { route: { path: string }; content: any; config: any };
 
@@ -75,6 +76,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                 {(plans.items ?? []).map((item: any) => {
                   const [price, rest] = splitPrice(String(item.body ?? ""));
                   const isFree = /^free$/i.test(item.title ?? "");
+                  const planKey = /72.hour/i.test(item.title ?? "") ? "pass-72h" : /year/i.test(item.title ?? "") ? "pro-yearly" : /pro/i.test(item.title ?? "") ? "pro-monthly" : null;
                   return (
                     <div className="plan-card" key={item.title}>
                       <h3>{item.title}</h3>
@@ -84,14 +86,14 @@ export default function PricingPage({ route, content, config }: PageProps) {
                         <a className="ss-primary plan-cta" href={freeCta.href}>
                           {freeCta.label}
                         </a>
-                      ) : null}
+                      ) : planKey ? <PaidPlanAction plan={planKey}/> : null}
                     </div>
                   );
                 })}
               </div>
               {/* One paused-prices sentence for every paid card, said where the
                   visitor picks a plan — not repeated inside each card. */}
-              <p className="plan-note">{strings.pricingNotOnSale}</p>
+              <SalesNote/>
             </Section>
           ) : null}
           {comparison ? (

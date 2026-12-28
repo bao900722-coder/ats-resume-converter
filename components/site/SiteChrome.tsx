@@ -9,6 +9,7 @@
 import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
 import { SiteEvents } from "@/components/SiteEvents";
+import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type ChromeConfig = {
@@ -58,6 +59,7 @@ export function SiteHeader({
       <Header
         brand={<Brand name={config.brandName ?? "Ats Resume Converter"} logo={logo} href="/" />}
         menuLabel={strings.menuLabel}
+        actions={<AccountArea />}
         links={
           <nav className="ss-nav" aria-label="Main">
             {links.map((item) => (

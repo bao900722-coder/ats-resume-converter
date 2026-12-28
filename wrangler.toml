@@ -70,6 +70,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+SHIPSITE_SALES_ENABLED = "0"
 NEXT_PUBLIC_SITE_URL = "https://atsresumeconverter.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_9a393852-31b"
