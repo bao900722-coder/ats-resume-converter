@@ -6,15 +6,18 @@ const keys = ["pro-monthly","pro-yearly","pass-72h"];
 function config(env) {
   let products;
   try { products = JSON.parse(env.WAFFO_PRODUCT_MAP || "{}"); } catch { return null; }
-  if (String(env.SHIPSITE_SALES_ENABLED) !== "1" || !authReady(env) || !env.DEEPSEEK_API_KEY ||
-      !env.WAFFO_MERCHANT_ID || !env.WAFFO_PRIVATE_KEY || !/^STO_[A-Za-z0-9]+$/.test(env.WAFFO_STORE_ID || "") ||
-      !["test","prod"].includes(env.WAFFO_MODE) || (env.SHIPSITE_ENVIRONMENT === "production" ? env.WAFFO_MODE !== "prod" : env.WAFFO_MODE !== "test") || !env.WAFFO_WEBHOOK_PUBLIC_KEY || !/^CPN_[A-Za-z0-9]+$/.test(env.WAFFO_INTRO_COUPON_ID || "") ||
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview" && env.WAFFO_MODE === "test";
+  const merchantId = preview ? env.PAYMENT_TEST_MERCHANT_ID : env.WAFFO_MERCHANT_ID;
+  const privateKey = preview ? env.PAYMENT_TEST_PRIVATE_KEY : env.WAFFO_PRIVATE_KEY;
+  if (String(env.SHIPSITE_SALES_ENABLED) !== "1" || (!preview && (!authReady(env) || !env.DEEPSEEK_API_KEY)) ||
+      !merchantId || !privateKey || !/^STO_[A-Za-z0-9]+$/.test(env.WAFFO_STORE_ID || "") ||
+      !["test","prod"].includes(env.WAFFO_MODE) || (env.SHIPSITE_ENVIRONMENT === "production" ? env.WAFFO_MODE !== "prod" : env.WAFFO_MODE !== "test") || (!preview && !env.WAFFO_WEBHOOK_PUBLIC_KEY) || !/^CPN_[A-Za-z0-9]+$/.test(env.WAFFO_INTRO_COUPON_ID || "") ||
       keys.some(k=>typeof products[k] !== "string" || !/^PROD_[A-Za-z0-9]+$/.test(products[k])) ||
       new Set(keys.map(k=>products[k])).size !== keys.length) return null;
-  return {products,mode:env.WAFFO_MODE,store:env.WAFFO_STORE_ID};
+  return {products,mode:env.WAFFO_MODE,store:env.WAFFO_STORE_ID,merchantId,privateKey};
 }
 function client(env,c) {
-  return new WaffoPancake({merchantId:env.WAFFO_MERCHANT_ID,privateKey:env.WAFFO_PRIVATE_KEY,environment:c.mode});
+  return new WaffoPancake({merchantId:c.merchantId,privateKey:c.privateKey,environment:c.mode});
 }
 function redirect(raw) {
   const u = new URL(raw);
@@ -70,12 +73,13 @@ export async function handlePay(request,env) {
   if (path === "/api/pay/status" && request.method === "GET") return json({ready:!!c,mode:c?.mode || "setup"});
   if (path === "/api/pay/plan" && request.method === "GET") return json({currency:"USD",sales_enabled:!!c,plans:PLANS});
   if (path === "/api/pay/webhook" && request.method === "POST") {
-    if (!env.WAFFO_WEBHOOK_PUBLIC_KEY || !["test","prod"].includes(env.WAFFO_MODE) || (env.SHIPSITE_ENVIRONMENT === "production" ? env.WAFFO_MODE !== "prod" : env.WAFFO_MODE !== "test") || !env.WAFFO_STORE_ID || !env.DB)
+    const testPreview = env.SHIPSITE_ENVIRONMENT === "preview" && env.WAFFO_MODE === "test";
+    if ((!testPreview && !env.WAFFO_WEBHOOK_PUBLIC_KEY) || !["test","prod"].includes(env.WAFFO_MODE) || (env.SHIPSITE_ENVIRONMENT === "production" ? env.WAFFO_MODE !== "prod" : env.WAFFO_MODE !== "test") || !env.WAFFO_STORE_ID || !env.DB)
       return json({error:"webhook_not_configured"},503);
     const raw = await request.text();
     if (raw.length > 1000000) return json({error:"too_large"},413);
     let event;
-    try { event = verifyWebhook(raw,request.headers.get("x-waffo-signature"),{publicKey:env.WAFFO_WEBHOOK_PUBLIC_KEY}); }
+    try { event = verifyWebhook(raw,request.headers.get("x-waffo-signature"),testPreview ? {environment:"test"} : {publicKey:env.WAFFO_WEBHOOK_PUBLIC_KEY}); }
     catch { return json({error:"bad_signature"},401); }
     // Never apply events without a configured, unambiguous product mapping.
     let products;

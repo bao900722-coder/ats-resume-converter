@@ -40,7 +40,12 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-9a393852-31b-ats-resume-conv.shipsite-preview.dev"
+SHIPSITE_SALES_ENABLED = "1"
+WAFFO_MODE = "test"
+WAFFO_STORE_ID = "STO_3pezsit8UHHjnyLW2xm5j3"
+WAFFO_INTRO_COUPON_ID = "CPN_60A29uNlrEhFyHsjXjJc0B"
+WAFFO_PRODUCT_MAP = '{"pro-monthly":"PROD_4TsUgWnNrQ9CmO2ZxvFCU7","pro-yearly":"PROD_359kBwPGkiDY4VmkoGPl47","pass-72h":"PROD_1zJ1Bpb5L9ymgbaJGTURCs"}'
+NEXT_PUBLIC_SITE_URL = "https://ats-resume-converter-preview.bao900722.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_9a393852-31b"
 
