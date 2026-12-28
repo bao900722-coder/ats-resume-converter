@@ -73,7 +73,7 @@ export async function handleAccount(request, env) {
       .bind(await hash(state),verifier,destination(url.searchParams.get("returnTo"),origin),now+600000).run();
     const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     target.search = new URLSearchParams({client_id:env.GOOGLE_OAUTH_CLIENT_ID,redirect_uri:origin+"/api/auth/google/callback",
-      response_type:"code",scope:"openid email profile",state,code_challenge:base64url(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(verifier)))),code_challenge_method:"S256"}).toString();
+      response_type:"code",scope:"openid email profile",prompt:"select_account",state,code_challenge:base64url(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(verifier)))),code_challenge_method:"S256"}).toString();
     const h = new Headers({Location:target.href,"Cache-Control":"no-store"}); setCookie(h,STATE,state,600);
     return new Response(null,{status:302,headers:h});
   }

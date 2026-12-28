@@ -39,6 +39,7 @@ test("OAuth start stores one-time PKCE state and restricts return URL",async()=>
   assert.equal(r.status,302);
   const u=new URL(r.headers.get("location"));
   assert.equal(u.searchParams.get("code_challenge_method"),"S256");
+  assert.equal(u.searchParams.get("prompt"),"select_account");
   assert.match(r.headers.get("set-cookie"),/HttpOnly/);
   const row=await DB.prepare("SELECT return_to FROM ats_auth_attempts").first();
   assert.equal(row.return_to,origin+"/");
