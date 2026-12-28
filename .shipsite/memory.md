@@ -18,7 +18,7 @@ _(none yet)_
 
 ## Open issues
 - 2026-12-28 · freeFirstLaunch 保持：登录 bridge 未绑定（/api/auth/config enabled:false），销售关闭（SHIPSITE_SALES_ENABLED≠1，/api/pay/checkout 503 payment_not_connected）。AccountArea/Paywall 组件就绪未挂载，等 live_payment_keys / google_sign_in 解除 deferred 后接入，勿提前改动。 (from local dev session)
-- 2026-12-28 · 已上线（owner 指令"上线"）：wrangler deploy --env production 版本 192d387a-b208（本地提交 073d263，**未 push 到 GitHub**——push 需另行授权）。线上验证：新两页 200/index,follow、sitemap 6 URL、www→apex 308（依赖 NEXT_PUBLIC_SITE_URL 指向生产域）。注意：/ats-resume-checker/ 部署后曾因边缘缓存旧 404 短暂 404，数分钟内自动翻转；`/api/pay`（不带子路径）信息端点 404 是 worker 派发的既有怪癖，未修。 — why: 下次排查"线上页面不对"先查 cf-cache-status；deploy 用 `--env production` 才带 D1。
+- 2026-12-28 · 已上线（owner 指令"上线"）：wrangler deploy --env production 版本 192d387a-b208（本地提交 073d263 + memory 60f7306，**已 push 到 GitHub main**，owner 授权"依次推进"）。线上验证：新两页 200/index,follow、sitemap 6 URL、www→apex 308（依赖 NEXT_PUBLIC_SITE_URL 指向生产域）。IndexNow 已提交 6 条 indexed URL（api.indexnow.org → 202；key 走 worker secret INDEXNOW_KEY，线上 /indexnow-key.txt 可取）。注意：/ats-resume-checker/ 部署后曾因边缘缓存旧 404 短暂 404，数分钟内自动翻转；`/api/pay`（不带子路径）信息端点 404 是 worker 派发的既有怪癖，未修。 — why: 下次排查"线上页面不对"先查 cf-cache-status；deploy 用 `--env production` 才带 D1；GSC 提交绑定 owner 的 Google 账号（服务器无凭据），google-site-verification 元标签已在线待其验证。
 
 ## Lessons
 - 2026-12-26 · 工具首屏渲染最常见的失败：grid 子项无 min-width:0 导致按钮被裁切、状态块（empty/working/done/error）不互斥导致堆叠。下一站在 design_system.variant_defaults 与 visual_recipe 预先写死：.ss-tool>*{min-width:0} + html[data-state] 排他显示规则。 — why: 本项目首页首屏 render 曾因此报 5 项 blocking（裁切、状态重叠、手机结果滚出首屏），修复全部靠这两条 CSS 规则。 (from run_3c07d593-19f-design)
