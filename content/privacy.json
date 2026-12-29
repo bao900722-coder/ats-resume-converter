@@ -23,7 +23,7 @@
     {
       "id": "sharing",
       "title": "Sharing and disclosure",
-      "body": "We use service providers for hosting, Google sign-in, DeepSeek rewrites and Waffo payments. We may disclose data when required by law."
+      "body": "We use service providers for hosting, Google sign-in, DeepSeek rewrites, Waffo payments and optional analytics. We may disclose data when required by law."
     },
     {
       "id": "your-choices",
@@ -34,6 +34,11 @@
       "id": "your-files",
       "title": "Account data and files",
       "body": "Google sign-in provides your account identifier, email and profile details. We store session and order records to operate the account. Free conversion stays on your device."
+    },
+    {
+      "id": "analytics",
+      "title": "Optional analytics",
+      "body": "With your permission, Google Analytics, Microsoft Clarity and Plausible help us understand site usage. Resume conversion, cloud rewrite and account areas are marked for masking in Clarity. You can withdraw permission using Analytics settings in the footer. See the [cookie policy](/cookies/) for details."
     }
   ],
   "schema": {

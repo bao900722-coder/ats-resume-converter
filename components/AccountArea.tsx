@@ -240,7 +240,7 @@ function ContinueHere({ here, options, googleReady, words }: {
   }, [visible, options.google, googleReady]);
   return <>
     <button type="button" style={look.signIn} onClick={() => { modal.current?.show(); modal.current?.querySelector<HTMLElement>("a,input")?.focus({preventScroll:true}); show(true); }}>{words.signIn}</button>
-    <dialog ref={modal} aria-labelledby={title} onKeyDown={event=>{if(event.key==="Escape")modal.current?.close();}} onClose={() => {emailRequest.current?.abort(); emailRequest.current=null; setBusy(false); show(false); setMessage("");}}
+    <dialog data-clarity-mask="true" ref={modal} aria-labelledby={title} onKeyDown={event=>{if(event.key==="Escape")modal.current?.close();}} onClose={() => {emailRequest.current?.abort(); emailRequest.current=null; setBusy(false); show(false); setMessage("");}}
       style={{position:"fixed",inset:0,margin:"auto",zIndex:1000,boxShadow:"0 8px 48px #0003",width:"min(23rem,90vw)",padding:"1.4rem",boxSizing:"border-box",border:0,borderRadius:18}}>
       <div style={{display:"grid",gap:16}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
@@ -305,7 +305,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
     return (
-      <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+      <div ref={root} className={className} data-clarity-mask="true" data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {account.status === "signed-out" && account.configUnavailable ? (
           <button type="button" data-shipsite-retry-config="true" style={look.signIn}
             disabled={retrying} aria-busy={retrying} onClick={async () => {
@@ -332,14 +332,14 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   );
   if (layout === "list") {
     return (
-      <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
+      <div ref={root} className={className} data-clarity-mask="true" data-shipsite-account="signed-in" style={look.list}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
         {items}
       </div>
     );
   }
   return (
-    <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
+    <div ref={root} className={className} data-clarity-mask="true" data-shipsite-account="signed-in" style={look.area}>
       <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>

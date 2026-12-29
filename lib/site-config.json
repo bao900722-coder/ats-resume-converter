@@ -161,7 +161,7 @@
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookies – Ats Resume Converter",
-      "description": "Ats Resume Converter uses only the cookies the site needs to run: your session and payment flow. No advertising or tracking cookies.",
+      "description": "Learn about essential cookies and optional analytics preferences on Ats Resume Converter.",
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookies – Ats Resume Converter",
@@ -1165,6 +1165,7 @@
   },
   "analyticsTags": {
     "ga4": "G-RXBRBBG0YF",
+    "clarity": "1005l7qp7os",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "atsresumeconverter.online"

@@ -2,13 +2,13 @@
   "title": "Cookie Policy — Ats Resume Converter",
   "description": "Cookie Policy for Ats Resume Converter: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Ats Resume Converter. Practices change only after this page is updated.",
+  "heroText": "This page explains essential cookies and optional analytics preferences.",
   "ctas": [],
   "sections": [
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "Essential cookies support sign-in and payments. With your permission, Google Analytics, Microsoft Clarity and Plausible may measure site usage. Choose Allow analytics or Decline in the preferences banner. You can change your choice at any time using Analytics settings in the footer. Browser Do Not Track and Global Privacy Control signals disable optional analytics. The site also counts aggregate page views and clicks without cookies or visitor identifiers."
     },
     {
       "id": "non-affiliation",

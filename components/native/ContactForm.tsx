@@ -61,7 +61,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }): React.ReactE
   }
 
   return (
-    <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
+    <form className="contact-form" data-clarity-mask="true" data-shipsite-contact onSubmit={onSubmit}>
       <div className="ss-field">
         <label htmlFor="contact-email">{labels.emailLabel}</label>
         <input

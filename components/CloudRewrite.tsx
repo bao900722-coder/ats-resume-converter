@@ -18,7 +18,7 @@ export function CloudRewrite() {
   },[]);
   if (!ready) return null;
   const paid = account.status === "signed-in" && account.plan !== "free";
-  return <section className="ss-section"><div className="wrap">
+  return <section className="ss-section" data-clarity-mask="true"><div className="wrap">
     <h2>AI resume rewrite</h2>
     {!paid ? <p><a href="/pricing/">View paid plans</a></p> :
       <form onSubmit={async e=>{

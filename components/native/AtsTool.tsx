@@ -218,6 +218,7 @@ export function AtsTool({ strings, preset }: { strings: UiStrings; preset?: "cv"
   return (
     <section
       id="tool"
+      data-clarity-mask="true"
       aria-labelledby="tool-result-label"
       className="ss-tool"
       data-capability="ats-convert"

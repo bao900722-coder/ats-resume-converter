@@ -9,6 +9,7 @@
 import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
 import { SiteEvents } from "@/components/SiteEvents";
+import { AnalyticsSettingsButton } from "@/components/AnalyticsTags";
 import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -90,6 +91,7 @@ export function SiteFooter({ config }: { config: ChromeConfig }): React.ReactEle
           </ul>
         </div>
       ))}
+      <div className="ss-footer-group"><AnalyticsSettingsButton /></div>
     </Footer>
   );
 }

@@ -17,7 +17,7 @@
 // appended twice, and a tag another loader put there is left alone.
 // Analytics ids (G-RXBRBBG0YF) are public identifiers, not secrets: they ride
 // in lib/site-config.json and in the page's script URLs as a matter of course.
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site-config";
 
 type AnalyticsTags = {
@@ -31,8 +31,62 @@ type AnalyticsTags = {
 type GtagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 type ClarityWindow = Window & { clarity?: ((...args: unknown[]) => void) & { q?: unknown[] } };
 
+const consentKey = "ats-analytics-consent";
+const settingsEvent = "ats:analytics-settings";
+
+function privacySignal(): boolean {
+  return navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+function savedConsent(): "granted" | "denied" | null {
+  try {
+    const value = localStorage.getItem(consentKey);
+    return value === "granted" || value === "denied" ? value : null;
+  } catch { return null; }
+}
+
+export function AnalyticsSettingsButton() {
+  if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return null;
+  return <button type="button" className="quiet-action" onClick={() => window.dispatchEvent(new Event(settingsEvent))}>Analytics settings</button>;
+}
+
 export default function AnalyticsTags() {
+  const [consent, setConsent] = useState<"granted" | "denied" | null>(null);
+  const [ready, setReady] = useState(false);
+  const [settings, setSettings] = useState(false);
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    setConsent(privacySignal() ? "denied" : savedConsent());
+    setReady(true);
+    const open = () => setSettings(true);
+    const changed = (event: StorageEvent) => {
+      if (event.key !== consentKey && event.key !== null) return;
+      const next = privacySignal() ? "denied" : savedConsent();
+      if (next !== "granted" && document.querySelector("script[data-shipsite-analytics]")) {
+        window.location.reload();
+        return;
+      }
+      setConsent(next);
+    };
+    window.addEventListener(settingsEvent, open);
+    window.addEventListener("storage", changed);
+    return () => {
+      window.removeEventListener(settingsEvent, open);
+      window.removeEventListener("storage", changed);
+    };
+  }, []);
+  function choose(value: "granted" | "denied") {
+    if (value === "granted" && privacySignal()) return;
+    try { localStorage.setItem(consentKey, value); } catch { /* Choice applies to this page. */ }
+    setSettings(false);
+    if (consent === "granted" && value === "denied") {
+      // Loaded third-party scripts cannot be reliably stopped in place.
+      window.location.reload();
+      return;
+    }
+    setConsent(value);
+  }
+  useEffect(() => {
+    if (consent !== "granted" || privacySignal()) return;
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
     const tags = (siteConfig as { analyticsTags?: AnalyticsTags }).analyticsTags;
     if (!tags) return;
@@ -62,7 +116,12 @@ export default function AnalyticsTags() {
         (w.dataLayer as unknown[]).push(args);
       };
       w.gtag("js", new Date());
-      w.gtag("config", tags.ga4);
+      w.gtag("config", tags.ga4, {
+        page_location: window.location.origin + window.location.pathname,
+        page_referrer: (() => { try { return document.referrer ? new URL(document.referrer).origin : ""; } catch { return ""; } })(),
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
       addScript("ga4", { src: `https://www.googletagmanager.com/gtag/js?id=${tags.ga4}` });
     }
     if (tags.gtm) {
@@ -101,7 +160,17 @@ export default function AnalyticsTags() {
         // An invalid src is skipped, never guessed at.
       }
     }
-  }, []);
+  }, [consent]);
 
-  return null;
+  if (!ready || (consent !== null && !settings)) return null;
+  const blocked = privacySignal();
+  return <aside aria-label="Analytics preferences" style={{position:"fixed",bottom:12,left:12,right:12,margin:"0 auto",maxWidth:580,zIndex:1000,padding:16,borderRadius:12,background:"var(--surface, white)",color:"var(--text, #182026)",border:"1px solid var(--line, #aaa)",boxShadow:"0 4px 24px #0003"}}>
+    <strong>Analytics preferences</strong>
+    <p style={{margin:"8px 0 12px"}}>{blocked ? "Your browser privacy signal is enabled. Optional analytics are off." : "With your permission, we use analytics to understand site usage and improve the experience. Resume and account areas are masked in Clarity."} <a href="/privacy/">Privacy policy</a></p>
+    <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+      {!blocked && consent !== "granted" && <button type="button" className="ss-primary" onClick={() => choose("granted")}>Allow analytics</button>}
+      <button type="button" className="ss-secondary" onClick={() => choose("denied")}>{consent === "granted" ? "Turn off analytics" : "Decline"}</button>
+      {settings && consent !== null && <button type="button" className="ss-secondary" onClick={() => setSettings(false)}>Close</button>}
+    </div>
+  </aside>;
 }
