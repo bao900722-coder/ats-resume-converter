@@ -1,8 +1,9 @@
 // The pricing page: four plans side by side, each card led by the price a
 // buyer pays today (the first sentence of the approved plan copy), the
 // comparison table, then the billing FAQ. This launch is free-first: selling
-// is paused (publicSalesAllowed false in site-config), so paid cards carry
-// no checkout control — a quiet line says so instead of a dead button.
+// is paused (publicSalesAllowed false in site-config), so a paid card's
+// action opens a short dialog that says so (with the free conversion link)
+// instead of a checkout — every card keeps a clickable control.
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Section, Faq, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -86,7 +87,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                         <a className="ss-primary plan-cta" href={freeCta.href}>
                           {freeCta.label}
                         </a>
-                      ) : planKey ? <PaidPlanAction plan={planKey}/> : null}
+                      ) : planKey ? <PaidPlanAction plan={planKey} freeCta={freeCta}/> : null}
                     </div>
                   );
                 })}
