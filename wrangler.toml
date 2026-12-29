@@ -75,7 +75,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-SHIPSITE_SALES_ENABLED = "0"
+SHIPSITE_SALES_ENABLED = "1"
 WAFFO_MODE = "prod"
 WAFFO_STORE_ID = "STO_3pezsit8UHHjnyLW2xm5j3"
 WAFFO_INTRO_COUPON_ID = "CPN_3c1F30hrQZOQjBOyxnHTuM"

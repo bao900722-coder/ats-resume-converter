@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { handleAccount, hash, sessionUser, sameOrigin } from "../backend/account.mjs";
 import { applyEvent, handlePay } from "../backend/pay.mjs";
+import { handleRewrite } from "../backend/rewrite.mjs";
 
 function database() {
   const db = new DatabaseSync(":memory:");
@@ -124,4 +125,29 @@ test("production webhook rejects unsigned requests using the SDK platform key", 
     const response = await handlePay(request("/api/pay/webhook", {method:"POST", body:"{}"}), env);
     assert.equal(response.status, 401);
   } finally { DB.close(); }
+});
+
+
+test("paid rewrites use the configured DeepSeek model and restore quota on failure", async () => {
+  const DB = database(), token = "b".repeat(43), original = globalThis.fetch;
+  const env = {DB, NEXT_PUBLIC_SITE_URL:origin, WAFFO_MODE:"prod", DEEPSEEK_API_KEY:"test"};
+  try {
+    await DB.prepare("INSERT INTO ats_users VALUES (?,?,?,?,?,?)").bind("u","sub","u@example.com",null,null,1).run();
+    await DB.prepare("INSERT INTO ats_sessions VALUES (?,?,?)").bind(await hash(token),"u",Date.now()+60000).run();
+    await DB.prepare("INSERT INTO ats_orders (id,user_id,plan_key,product_id,mode,status,access_until,created_at,updated_at) VALUES (?,?,?,?,?,'paid',?,?,?)")
+      .bind("o","u","pro-monthly","PROD_abc","prod",Date.now()+60000,1,1).run();
+    const req = () => request("/api/rewrite", {method:"POST",headers:{origin,cookie:"__Host-ats_session="+token,"Content-Type":"application/json"},body:JSON.stringify({text:"Experience"})});
+    let payload;
+    globalThis.fetch = async (_url, options) => {
+      payload = JSON.parse(options.body);
+      return Response.json({choices:[{message:{content:"Rewritten"},finish_reason:"stop"}]});
+    };
+    assert.equal((await handleRewrite(req(),env)).status,200);
+    assert.equal(payload.model,"deepseek-flash");
+    assert.equal(payload.thinking.type,"disabled");
+    globalThis.fetch = async () => Response.json({choices:[{message:{content:"Partial"},finish_reason:"length"}]});
+    assert.equal((await handleRewrite(req(),env)).status,502);
+    const usage = await DB.prepare("SELECT ai_rewrites FROM usage_counters").first();
+    assert.equal(usage.ai_rewrites,1);
+  } finally { globalThis.fetch=original; DB.close(); }
 });

@@ -26,11 +26,11 @@ export async function handleRewrite(request, env) {
   try {
     const response = await fetch("https://api.deepseek.com/chat/completions",{method:"POST",
       headers:{"Content-Type":"application/json",Authorization:"Bearer "+env.DEEPSEEK_API_KEY},
-      body:JSON.stringify({model:"deepseek-chat",messages:[{role:"system",content:SYSTEM},{role:"user",content:text}],temperature:0.4}),
+      body:JSON.stringify({model:"deepseek-flash",thinking:{type:"disabled"},max_tokens:8192,messages:[{role:"system",content:SYSTEM},{role:"user",content:text}],temperature:0.4}),
       signal:AbortSignal.timeout(60000)});
     const data = response.ok ? await response.json() : null;
     const output = data?.choices?.[0]?.message?.content;
-    if (typeof output !== "string" || !output.trim()) return json({error:"rewrite_upstream_failed"},502);
+    if (data?.choices?.[0]?.finish_reason === "length" || typeof output !== "string" || !output.trim()) return json({error:"rewrite_upstream_failed"},502);
     success = true;
     return json({text:output.trim()});
   } catch { return json({error:"rewrite_upstream_failed"},502); }
