@@ -115,3 +115,13 @@ test("webhook verifies raw signed payload before granting access",async()=>{
   assert.equal((await (await handlePay(req(body),env)).json()).result,"duplicate");
   DB.close();
 });
+
+
+test("production webhook rejects unsigned requests using the SDK platform key", async () => {
+  const DB = database();
+  try {
+    const env = {DB, SHIPSITE_ENVIRONMENT:"production", WAFFO_MODE:"prod", WAFFO_STORE_ID:"STO_abc"};
+    const response = await handlePay(request("/api/pay/webhook", {method:"POST", body:"{}"}), env);
+    assert.equal(response.status, 401);
+  } finally { DB.close(); }
+});

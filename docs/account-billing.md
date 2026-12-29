@@ -15,7 +15,9 @@ requires WAFFO_MODE=test. Google sign-in can be enabled independently.
   before running `wrangler d1 migrations apply DB --remote --env preview`.
 - Configure the matching Waffo store and environment. Bind
   WAFFO_MERCHANT_ID, WAFFO_PRIVATE_KEY, WAFFO_STORE_ID, WAFFO_MODE,
-  WAFFO_PRODUCT_MAP, WAFFO_INTRO_COUPON_ID and WAFFO_WEBHOOK_PUBLIC_KEY.
+  WAFFO_PRODUCT_MAP and WAFFO_INTRO_COUPON_ID. The SDK includes the platform's
+  environment-specific webhook public keys. WAFFO_WEBHOOK_PUBLIC_KEY can
+  override the production key if the platform rotates it.
   The map is JSON keyed by pro-monthly, pro-yearly and pass-72h, with each
   value a distinct provider product ID. Verify prices, billing periods,
   currency and the coupon's first-customer eligibility and first-month
