@@ -64,7 +64,7 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 
 function signedOutOptions(): Promise<Account> {
   const unavailable: Account = { status: "signed-out", signInReady: false, configUnavailable: true };
-  return fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
+  return fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(10000) })
     .then((response) => response.ok ? response.json() : null).then((body): Account => {
       const signInReady = body?.sign_in_ready === true;
       const email = body?.email_link_ready === true;
@@ -79,7 +79,7 @@ async function readAccount(): Promise<void> {
   const readiness = signedOutOptions();
   if (hasSessionHint()) {
     try {
-      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
+      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(10000) });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
       if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
       if (response.status === 401) clearSessionHint();

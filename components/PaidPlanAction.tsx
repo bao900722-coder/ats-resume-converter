@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useAccount } from "@/components/AccountArea";
 
 // A paid card's one action, picked by /api/pay/status (read once per page and
@@ -77,17 +77,64 @@ function UnavailablePlanAction({ paused, freeCta }: { paused: boolean; freeCta: 
   );
 }
 
+const signInUrl = "/api/auth/google/start?returnTo=%2Fpricing%2F";
+
+function CheckoutAction({ plan }: { plan: string }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [signInRequired, setSignInRequired] = useState(false);
+  const submitting = useRef(false);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
+    setBusy(true);
+    setError("");
+    setSignInRequired(false);
+    try {
+      const response = await fetch("/api/pay/checkout", {
+        method: "POST", body: new FormData(event.currentTarget),
+        credentials: "same-origin", headers: { accept: "application/json" },
+        signal: AbortSignal.timeout(60000),
+      });
+      const body = await response.json().catch(() => null);
+      if (!response.ok) {
+        if (response.status === 401) {
+          setSignInRequired(true);
+          setError("Your session has expired. Please sign in again.");
+        } else if (body?.error === "active_plan_exists") {
+          setError("You already have an active paid plan. Use your account menu to manage it.");
+        } else {
+          setError("We couldn't open checkout. Please try again in a moment.");
+        }
+        return;
+      }
+      const url = new URL(String(body?.checkoutUrl || ""));
+      if (url.protocol !== "https:" || !/(^|\.)waffo\.ai$/i.test(url.hostname) || url.username || url.password) throw Error();
+      window.location.assign(url.href);
+    } catch {
+      setError("We couldn't open checkout. Please try again in a moment.");
+    } finally {
+      submitting.current = false;
+      setBusy(false);
+    }
+  }
+  return <form action="/api/pay/checkout" method="post" onSubmit={submit}>
+    <input type="hidden" name="plan" value={plan}/>
+    <button className="ss-primary plan-cta" type="submit" disabled={busy} aria-busy={busy}>
+      {busy ? "Opening checkout…" : "Choose plan"}
+    </button>
+    {error && <p className="plan-note" role="alert">{error} {signInRequired && <a href={signInUrl}>Sign in again</a>}</p>}
+  </form>;
+}
+
 export function PaidPlanAction({ plan, freeCta }: { plan: string; freeCta?: FreeCta }) {
   const status = usePayStatus();
   const account = useAccount();
-  if (status === "loading")
-    return <button type="button" className="ss-primary plan-cta" disabled aria-busy="true">Checking availability…</button>;
-  if (status === "ready") {
-    if (account.status === "loading")
-      return <button type="button" className="ss-primary plan-cta" disabled aria-busy="true">Checking your account…</button>;
-    if (account.status !== "signed-in") return <a className="ss-primary plan-cta" href="/api/auth/google/start?returnTo=%2Fpricing%2F">Sign in to purchase</a>;
-    return <form action="/api/pay/checkout" method="post"><input type="hidden" name="plan" value={plan}/><button className="ss-primary plan-cta" type="submit">Choose plan</button></form>;
-  }
+  // A real link remains usable before hydration or while account checks are slow.
+  if (status === "loading" || (status === "ready" && account.status !== "signed-in"))
+    return <a className="ss-primary plan-cta" href={signInUrl}>Sign in to purchase</a>;
+  if (status === "ready") return <CheckoutAction plan={plan}/>;
   return <UnavailablePlanAction paused={status === "unavailable"} freeCta={freeCta ?? {}}/>;
 }
 

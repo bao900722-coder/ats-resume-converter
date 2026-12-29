@@ -19,10 +19,13 @@ function config(env) {
 function client(env,c) {
   return new WaffoPancake({merchantId:c.merchantId,privateKey:c.privateKey,environment:c.mode});
 }
-function redirect(raw) {
+function safeCheckoutUrl(raw) {
   const u = new URL(raw);
   if (u.protocol !== "https:" || !/(^|\.)waffo\.ai$/i.test(u.hostname) || u.username || u.password) throw Error("invalid_redirect");
-  return new Response(null,{status:303,headers:{Location:u.href,"Cache-Control":"private, no-store","Referrer-Policy":"no-referrer"}});
+  return u.href;
+}
+function redirect(raw) {
+  return new Response(null,{status:303,headers:{Location:safeCheckoutUrl(raw),"Cache-Control":"private, no-store","Referrer-Policy":"no-referrer"}});
 }
 export async function applyEvent(db,event,c) {
   if (event.storeId !== c.store || event.mode !== c.mode || !event.eventId || !event.eventType) return "ignored";
@@ -115,7 +118,9 @@ export async function handlePay(request,env) {
         productId:c.products[key],currency:"USD",buyerIdentity:user.id,buyerEmail:user.email,
         orderMerchantExternalId:id,...(couponId ? {couponId} : {}),successUrl:new URL("/pricing/?checkout=return",url.origin).href
       },{idempotencyKey:id});
-      return redirect(result.checkoutUrl);
+      const checkoutUrl = safeCheckoutUrl(result.checkoutUrl);
+      if (request.headers.get("accept")?.includes("application/json")) return json({checkoutUrl});
+      return redirect(checkoutUrl);
     } catch {
       // Preserve pending orders for reconciliation if the provider request timed out.
       return json({error:"checkout_unavailable"},502);
