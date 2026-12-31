@@ -51,13 +51,13 @@
 
 :root {
   --muted: #55606a;
-  --accent-ink: #7d1a15;
+  --accent-ink: #0f4144;
   --secondary-ink: #0f4144;
-  /* Tints of --accent (#b3261e): the soft fill and edge the recipe's tokens
+  /* Tints of --accent (#14585c): the soft fill and edge the recipe's tokens
      list but never define — without these the not-ready run button and the
      drag-over drop paint nothing and read as plain text. */
-  --accent-soft: #f7dedb;
-  --accent-line: #e8b7b2;
+  --accent-soft: #e2eeee;
+  --accent-line: #c9d2cd;
 }
 
 /* Skip link */
@@ -107,7 +107,7 @@
    the missing input (error state + hint line). */
 .tool-start.ss-primary,
 .tool-start {
-  background: var(--accent, #b3261e);
+  background: var(--accent, #14585c);
   color: var(--on-accent, #ffffff);
 }
 /* The one "Not on sale today" note under the plan grid (see .plan-note below). */

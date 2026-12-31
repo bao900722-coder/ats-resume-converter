@@ -71,10 +71,13 @@ export default function AtsCvConverterPage({ route, content, config }: PageProps
       <SiteHeader route={route} config={config} />
       <main id="main">
         <header className="ss-hero">
-          <h1>{content.h1}</h1>
+          <div className="workspace-intro">
+            <p className="workspace-eyebrow"><span className="workspace-dot" aria-hidden="true"/> CV workspace</p>
+            <h1>{content.h1}</h1>
+            <p className="workspace-lede">{inline(content.heroText)}</p>
+            <div className="workspace-facts"><span>On-device processing</span><span>DOCX download</span><a href="/ats-resume-checker/">Check your CV first</a></div>
+          </div>
           <AtsTool strings={t} preset="cv" />
-          <p className="ss-hero-intro">{inline(content.heroText)}</p>
-          <p><a href="/ats-resume-checker/">Check your CV for formatting issues</a></p>
         </header>
         <div className="wrap">
           {sections.map((s: any) => renderSection(s))}

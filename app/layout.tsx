@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import "./site-design.css";
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.

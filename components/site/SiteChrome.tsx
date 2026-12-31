@@ -25,10 +25,8 @@ export function BrandMark(): React.ReactElement {
   // The mark the design drew: reading bars collapsing into one column.
   return (
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
-      <rect x="2.5" y="4" width="4" height="5" rx="1.25" fill="currentColor" />
-      <rect x="2.5" y="11" width="7" height="4" rx="1.25" fill="currentColor" opacity="0.75" />
-      <rect x="2.5" y="17" width="5.5" height="4" rx="1.25" fill="currentColor" opacity="0.55" />
-      <path d="M14.5 21 17.75 5h1.4L22.4 21h-2.05l-.7-3.6h-2.5L16.55 21Zm3.15-5.3h1.6l-.8-4.2Z" fill="#b3261e" />
+      <path d="M6 3.5h9l5 5v14H6z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M15 3.5v5h5M9 12h8M9 15.5h8M9 19h5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   );
 }

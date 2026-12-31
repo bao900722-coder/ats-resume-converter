@@ -12,6 +12,7 @@ import { extractResume, fileKind, ExtractError, MAX_FILE_MB } from "@/lib/ats/ex
 import { reflowResume, type Block } from "@/lib/ats/reflow";
 import { buildDocx, docxFilename } from "@/lib/ats/docx";
 import type { UiStrings } from "@/lib/ui-strings";
+import { SAMPLE_INPUT } from "@/lib/ats/sample";
 import { SAMPLE_CV_INPUT } from "@/lib/ats/sample-cv";
 
 type ToolState = "idle" | "working" | "success" | "error";
@@ -93,6 +94,7 @@ export function AtsTool({ strings, preset }: { strings: UiStrings; preset?: "cv"
       if (typeof detail !== "string") return;
       chosen.current = null;
       setFileName(null);
+      if (fileRef.current) fileRef.current.value = "";
       setPasteText(detail);
       setErrorCode(null);
       setStage(0);
@@ -227,6 +229,13 @@ export function AtsTool({ strings, preset }: { strings: UiStrings; preset?: "cv"
       data-error={state === "error" ? errorCode ?? "failed" : undefined}
     >
       <SiteEvents />
+      <div className="tool-toolbar">
+        <span className="tool-toolbar-title">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 3.5h9l5 5v14H6zM15 3.5v5h5M9 12h8M9 16h6" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/></svg>
+          Conversion workspace
+        </span>
+        <span className="tool-toolbar-status"><span className="workspace-dot" aria-hidden="true"/> Local processing</span>
+      </div>
       <div className="ss-tool-part" data-part="input">
         <h2 className="tool-label" id="tool-input-label">{t.dropTitle}</h2>
         <div
@@ -291,7 +300,18 @@ export function AtsTool({ strings, preset }: { strings: UiStrings; preset?: "cv"
         </div>
 
         <div className="state-block state-empty">
+          <div className="preview-stage" aria-hidden="true">
+            <div className="preview-paper">
+              <span className="paper-name">Jordan Avery</span>
+              <span className="paper-contact">jordan@example.com</span>
+              <span className="paper-heading">EXPERIENCE</span>
+              <span className="paper-line long"/><span className="paper-line"/><span className="paper-line short"/>
+              <span className="paper-heading">SKILLS</span>
+              <span className="paper-line long"/><span className="paper-line short"/>
+            </div>
+          </div>
           <p className="empty-note">{t.emptyHint}</p>
+          <button type="button" className="quiet-action sample-load" onClick={() => document.dispatchEvent(new CustomEvent(SAMPLE_EVENT, {detail: cvPreset ? SAMPLE_CV_INPUT : SAMPLE_INPUT}))}>Try a sample resume</button>
         </div>
 
         <div className="state-block state-working">

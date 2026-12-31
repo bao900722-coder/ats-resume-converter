@@ -149,15 +149,15 @@ export default function HomePage({ route, content, config }: PageProps) {
       <SiteHeader route={route} config={config} />
       <main id="main">
         <div className="ss-hero">
-          <h1>{content.h1}</h1>
+          <div className="workspace-intro">
+            <p className="workspace-eyebrow"><span className="workspace-dot" aria-hidden="true"/> Resume workspace</p>
+            <h1>{content.h1}</h1>
+            <p className="workspace-lede">{inline(content.heroText)}</p>
+            <div className="workspace-facts"><span>On-device processing</span><span>DOCX download</span><a href="/ats-resume-checker/">Check a resume first</a></div>
+          </div>
           <AtsTool strings={t} />
-          {toolSection ? <p className="ss-hero-intro">{inline(toolSection.body)}</p> : null}
-          <p><a href="/ats-resume-checker/">Check an existing resume first</a></p>
         </div>
         <CloudRewrite />
-        <div className="wrap">
-          <p className="lede">{inline(content.heroText)}</p>
-        </div>
         {sections.map((s: any) =>
           s.id === "tool" || s.id === "closing" || s.id === "still-filtered-items" || s.id === "parser-breaks-table"
             ? null

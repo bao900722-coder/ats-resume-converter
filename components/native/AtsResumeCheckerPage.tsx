@@ -21,6 +21,7 @@ export default function AtsResumeCheckerPage({ route, content, config }: PagePro
       <main id="main">
         <div className="wrap">
           <div className="doc-head">
+            <p className="page-kicker">Resume tools</p>
             <h1>{content.h1}</h1>
             <p className="lede">{inline(content.heroText)}</p>
           </div>

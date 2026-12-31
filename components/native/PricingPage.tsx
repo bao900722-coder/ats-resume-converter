@@ -67,6 +67,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
       <main id="main">
         <div className="wrap">
           <div className="doc-head">
+            <p className="page-kicker">Plans</p>
             <h1>{content.h1}</h1>
             <p className="lede">{inline(content.heroText)}</p>
           </div>
