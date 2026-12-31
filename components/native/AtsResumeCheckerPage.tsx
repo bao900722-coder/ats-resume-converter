@@ -32,7 +32,7 @@ export default function AtsResumeCheckerPage({ route, content, config }: PagePro
               <div><strong>Before</strong><p>Text box: My Journey</p><p>Main body: Team Lead, 2021–2024</p></div>
               <div><strong>After</strong><p>EXPERIENCE</p><p>Team Lead, 2021–2024</p></div>
             </div>
-            <p>Use the <a href="/">free resume converter</a> to reformat text, then run the checks again.</p>
+            <p>Use the <a href="/#tool">free resume converter</a> to reformat text, then run the checks again. For a starting structure, see the <a href="/ats-resume-template/">ATS resume template</a>.</p>
           </Section>
           {sections.map((s: any) => (
             <Section key={s.id} id={s.id} title={s.title}>
