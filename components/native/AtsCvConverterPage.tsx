@@ -74,6 +74,7 @@ export default function AtsCvConverterPage({ route, content, config }: PageProps
           <h1>{content.h1}</h1>
           <AtsTool strings={t} preset="cv" />
           <p className="ss-hero-intro">{inline(content.heroText)}</p>
+          <p><a href="/ats-resume-checker/">Check your CV for formatting issues</a></p>
         </header>
         <div className="wrap">
           {sections.map((s: any) => renderSection(s))}

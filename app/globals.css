@@ -258,3 +258,23 @@ a.ss-primary { display: inline-flex; align-items: center; justify-content: cente
   .ss-nav a { padding: 6px 10px; font-size: 14px; }
   .brand, .ss-brand { font-size: 15px; }
 }
+
+/* Local resume checker */
+.resume-checker { margin: 2rem 0 3rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line, #ccc); border-radius: 12px; }
+.resume-checker h2, .resume-checker h3 { margin-top: 0; }
+.resume-checker fieldset { display: grid; gap: .7rem; padding: 0; margin: 1.2rem 0; border: 0; min-width: 0; }
+.resume-checker label { font-weight: 600; }
+.resume-checker input, .resume-checker textarea { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; }
+.resume-checker textarea { resize: vertical; }
+.checker-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .4rem; align-items: center; }
+.checker-results { margin-top: 1.5rem; }
+.checker-results ol { padding-inline-start: 1.6rem; }
+.checker-results li { padding: .65rem 0; border-bottom: 1px solid var(--line, #ccc); }
+.checker-results li p { margin: .3rem 0; }
+.checker-state { display: inline-block; font-size: .8rem; padding: .15rem .5rem; border: 1px solid currentColor; border-radius: 999px; }
+.checker-state.pass { color: #287449; }
+.checker-state.review { color: #985500; }
+.checker-note { font-size: .9rem; }
+.checker-example { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin: 1rem 0; }
+.checker-example > div { border: 1px solid var(--line, #ccc); border-radius: 10px; padding: 1rem; }
+.checker-example p { margin: .4rem 0; }

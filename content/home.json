@@ -2,7 +2,7 @@
   "title": "ATS Resume Converter – Free, No Sign-Up, In Your Browser",
   "description": "Convert your resume to an ATS resume format in your browser: one column, standard headings, a clean DOCX download. Free, no sign-up, and your file never leaves your device.",
   "h1": "ATS Resume Converter",
-  "heroText": "The free conversion needs no sign-up and has no daily limit.",
+  "heroText": "Convert a PDF, DOCX or pasted resume into a single-column ATS-friendly DOCX in your browser. Free conversion needs no sign-up and has no daily limit.",
   "ctas": [
     {
       "label": "Convert your resume",
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Convert a resume now",
-      "body": "Choose a PDF or DOCX file below; the converter rebuilds it on your device as a single-column ATS resume and hands you a clean DOCX. Only the paid cloud rewrite, sold separately, ever sends your text anywhere."
+      "body": "Choose a PDF or DOCX file, or paste your resume text. The free converter creates a single-column DOCX on your device. Paid cloud rewriting is a separate option."
     },
     {
       "id": "how-it-works",

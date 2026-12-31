@@ -152,6 +152,7 @@ export default function HomePage({ route, content, config }: PageProps) {
           <h1>{content.h1}</h1>
           <AtsTool strings={t} />
           {toolSection ? <p className="ss-hero-intro">{inline(toolSection.body)}</p> : null}
+          <p><a href="/ats-resume-checker/">Check an existing resume first</a></p>
         </div>
         <CloudRewrite />
         <div className="wrap">

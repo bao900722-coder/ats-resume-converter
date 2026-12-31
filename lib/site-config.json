@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:6d93a804b74cefb7cab1dea104db0a67b4f7fe9836372d1118f152f393f0cec0",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-26"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -219,7 +219,7 @@
       "description": "Convert a CV to an ATS-friendly format in your browser: single column, standard headings, clean DOCX download. Runs on your device, no upload, no sign-up.",
       "index": true,
       "navLabel": "ATS CV converter",
-      "lastModified": "2026-12-26",
+      "lastModified": "2026-12-31",
       "canonical": "/ats-cv-converter/"
     },
     {
@@ -239,11 +239,11 @@
       "contentKey": "ats-resume-checker",
       "role": "guide",
       "routeArchetype": "article_guide",
-      "title": "ATS Resume Checker – 12 Checks Before You Apply",
-      "description": "Check your resume the way an ATS parser reads it: 12 concrete checks on text, headings, columns, dates and file type, each with the fix. Free, nothing to install.",
+      "title": "Free ATS Resume Checker – 12 Formatting Checks",
+      "description": "Check a PDF, DOCX or pasted resume in your browser for common ATS formatting issues. Review 12 checks and get practical fixes.",
       "index": true,
       "navLabel": "ATS resume checker",
-      "lastModified": "2026-12-28",
+      "lastModified": "2026-12-31",
       "canonical": "/ats-resume-checker/"
     }
   ],

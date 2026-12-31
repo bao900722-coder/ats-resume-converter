@@ -1,19 +1,19 @@
 {
-  "title": "ATS Resume Checker – 12 Checks Before You Apply",
-  "description": "Check your resume the way an ATS parser reads it: 12 concrete checks on text, headings, columns, dates and file type, each with the fix. Free, nothing to install.",
+  "title": "Free ATS Resume Checker – 12 Formatting Checks",
+  "description": "Check a PDF, DOCX or pasted resume in your browser for common ATS formatting issues. Review 12 checks and get practical fixes.",
   "h1": "ATS resume checker: 12 checks before you apply",
-  "heroText": "An applicant tracking system reads your resume as a stream of text, not as a page. This checker walks the 12 failure modes parsers actually have — each check takes seconds, tells you how to verify it, and names the fix when it fails.",
+  "heroText": "Check a resume for common parsing and formatting issues in your browser. Upload a file or paste text for 12 explainable checks, then review the original where a check needs visual inspection.",
   "ctas": [],
   "sections": [
     {
       "id": "how-to-use",
-      "title": "How to run the checks",
-      "body": "Open your resume file, then work down the 12 checks in order — they run from the ones that delete whole sections to the ones that cost keywords. Three of them you can do by eye in the document; the rest take one minute with free tools you already have. When a check fails, the fix is one line long and there is a link to the tool that does it for you. Nothing here uploads your file anywhere: the checks are reading you do on your own screen."
+      "title": "How to use the checker",
+      "body": "Run the local checks above, then use this guide to verify the original document. PDF and pasted text cannot reveal every layout issue. Optional job keywords are matched against the extracted text."
     },
     {
       "id": "the-checks",
-      "title": "The 12 checks",
-      "body": "Each check below names what to look at, how a parser fails when it is wrong, and the fix. The first five are the ones that silently delete content; the rest cost you structure and keywords.",
+      "title": "The 12 checks and how to fix issues",
+      "body": "These manual checks explain common parsing risks. The tool above flags what it can observe and marks the remaining checks for manual review.",
       "items": [
         {
           "title": "1. Every line of text is selectable",

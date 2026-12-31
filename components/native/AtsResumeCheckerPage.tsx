@@ -3,6 +3,7 @@
 // page's copy, FAQ and links to the tools that do the layout fixes. No
 // interactive tool of its own: the checks are reading the visitor does on
 // their own file, and the converter on the home page does the fixing.
+import { ResumeChecker } from "./ResumeChecker";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { inline, Section, Points, Faq } from "@/components/Layout";
@@ -23,6 +24,15 @@ export default function AtsResumeCheckerPage({ route, content, config }: PagePro
             <h1>{content.h1}</h1>
             <p className="lede">{inline(content.heroText)}</p>
           </div>
+          <ResumeChecker />
+          <Section id="formatting-example" title="Example of a formatting fix">
+            <p>A heading in a text box can disappear during extraction. Keep the heading and its content in the main document body.</p>
+            <div className="checker-example">
+              <div><strong>Before</strong><p>Text box: My Journey</p><p>Main body: Team Lead, 2021–2024</p></div>
+              <div><strong>After</strong><p>EXPERIENCE</p><p>Team Lead, 2021–2024</p></div>
+            </div>
+            <p>Use the <a href="/">free resume converter</a> to reformat text, then run the checks again.</p>
+          </Section>
           {sections.map((s: any) => (
             <Section key={s.id} id={s.id} title={s.title}>
               <div className="prose">{inline(s.body)}</div>
