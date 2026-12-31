@@ -30,6 +30,7 @@ export default function AtsResumeTemplatePage({ route, content, config }: PagePr
               <Section key={s.id} id={s.id} title={s.title}>
                 <div className="prose">{inline(s.body)}</div>
                 <TemplateDownload strings={t} />
+                <p>Already have a resume? <a href="/#tool">Convert it to ATS format</a> without starting from the template.</p>
               </Section>
             ) : (
               <Section key={s.id} id={s.id} title={s.title}>

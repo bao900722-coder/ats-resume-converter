@@ -100,6 +100,10 @@ export function ResumeChecker() {
       <ol>{checks.map(c => <li key={c.title}>
         <strong>{c.title}</strong> <span className={"checker-state " + c.state}>{c.state === "pass" ? "Passed" : c.state === "review" ? "Review" : "Manual check"}</span>
         <p>{c.detail}</p>
+        {c.state !== "pass" && ["Single-column layout", "Headers and footers", "Graphics and text boxes", "Plain-text reading order"].includes(c.title) &&
+          <p><a href="/#tool">Convert a resume to a single-column DOCX</a> to simplify its layout. Review the result afterward.</p>}
+        {c.state !== "pass" && c.title === "Standard section headings" &&
+          <p><a href="/ats-resume-template/">See the ATS resume template</a> for example section headings.</p>}
       </li>)}</ol>
       <p><a href="/">Convert your resume to a single-column DOCX</a> or <a href="/ats-resume-template/">download a free template</a>.</p>
     </div>}

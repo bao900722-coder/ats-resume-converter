@@ -350,6 +350,7 @@ export function AtsTool({ strings, preset }: { strings: UiStrings; preset?: "cv"
               {t.resetAction}
             </button>
           </div>
+          <p className="formats-line">Next, <a href="/ats-resume-checker/">check your resume formatting</a> before applying. Select the downloaded DOCX in the checker.</p>
         </div>
 
         <div className="state-block state-error">
