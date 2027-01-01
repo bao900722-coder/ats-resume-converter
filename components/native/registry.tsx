@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import AtsCvConverterPage from "./AtsCvConverterPage";
 import AtsResumeTemplatePage from "./AtsResumeTemplatePage";
 import AtsResumeCheckerPage from "./AtsResumeCheckerPage";
+import AtsResumeJobMatchPage from "./AtsResumeJobMatchPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
@@ -30,6 +31,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/ats-cv-converter/": AtsCvConverterPage,
   "/ats-resume-template/": AtsResumeTemplatePage,
   "/ats-resume-checker/": AtsResumeCheckerPage,
+  "/ats-resume-job-match/": AtsResumeJobMatchPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,

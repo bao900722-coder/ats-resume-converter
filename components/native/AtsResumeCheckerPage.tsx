@@ -26,6 +26,9 @@ export default function AtsResumeCheckerPage({ route, content, config }: PagePro
             <p className="lede">{inline(content.heroText)}</p>
           </div>
           <ResumeChecker />
+          <Section id="compare-job" title="Compare your resume with a job posting">
+            <p>Have a specific role in mind? Use the <a href="/ats-resume-job-match/">ATS resume job match tool</a> to review keywords from the full posting.</p>
+          </Section>
           <Section id="formatting-example" title="Example of a formatting fix">
             <p>A heading in a text box can disappear during extraction. Keep the heading and its content in the main document body.</p>
             <div className="checker-example">

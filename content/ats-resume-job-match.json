@@ -1,0 +1,34 @@
+{
+  "title": "ATS Resume Job Match – Compare Resume Keywords to a Job",
+  "description": "Compare a resume with a job description in your browser. Review matching and missing keywords, edit the terms and keep your documents private.",
+  "h1": "ATS resume job match",
+  "heroText": "Compare your resume with a job posting to see which selected keywords appear in your text. Review the suggested terms and keep both documents on your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-matching-works",
+      "title": "How keyword matching works",
+      "body": "Paste the job description and choose a resume file or paste its text. Suggest keywords to find common skills in the posting, then edit the list before comparing. The tool looks for the selected phrases in your resume and shows which ones it found."
+    },
+    {
+      "id": "review-missing-terms",
+      "title": "What to do with missing keywords",
+      "body": "Check each missing term against your actual experience. If you have used the skill, describe the work and its outcome in your own words. A phrase may be absent because you used a synonym. Review the posting before changing your wording."
+    },
+    {
+      "id": "formatting-and-matching",
+      "title": "Check formatting separately",
+      "body": "Keyword matching does not inspect the document layout or predict an employer's screening decision. Use the [ATS resume checker](/ats-resume-checker/) for formatting checks, or the [free converter](/) to create a single-column DOCX."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my resume uploaded?",
+      "answer": "The comparison and file text extraction run in your browser. The tool does not send your resume or job description to a server."
+    },
+    {
+      "question": "Does the result show my chance of getting an interview?",
+      "answer": "No. The result counts selected phrases found in your text. Employers use different processes and may consider many other factors."
+    }
+  ]
+}

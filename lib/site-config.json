@@ -246,6 +246,19 @@
       "lastModified": "2026-12-31",
       "canonical": "/ats-resume-checker/"
     }
+,
+    {
+      "path": "/ats-resume-job-match/",
+      "contentKey": "ats-resume-job-match",
+      "role": "tool_variant",
+      "routeArchetype": "tool",
+      "title": "ATS Resume Job Match – Compare Resume Keywords to a Job",
+      "description": "Compare a resume with a job description in your browser. Review matching and missing keywords, edit the terms and keep your documents private.",
+      "index": true,
+      "navLabel": "ATS resume job match",
+      "lastModified": "2027-01-01",
+      "canonical": "/ats-resume-job-match/"
+    }
   ],
   "nav": [
     {
@@ -1119,6 +1132,10 @@
         {
           "label": "ATS resume checker",
           "href": "/ats-resume-checker/"
+        },
+        {
+          "label": "ATS resume job match",
+          "href": "/ats-resume-job-match/"
         },
         {
           "label": "Contact",
